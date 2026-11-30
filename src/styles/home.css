@@ -539,6 +539,7 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: 50% 20%;
   border-radius: var(--radius-md);
 }
 

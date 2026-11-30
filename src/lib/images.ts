@@ -35,8 +35,8 @@ export function mediaRecord(path: string): MediaRecord | undefined {
 
 /**
  * How an image should fill a fixed frame (thumbnails): graphics (PNG posters,
- * slides, diagrams) and very wide banners are shown whole; portrait photos are
- * cropped from the top, where faces are.
+ * slides, diagrams) and very wide banners are shown whole; so are portrait
+ * photos ('top'), which a landscape frame would cut at the head.
  */
 export function frameFit(path: string): 'contain' | 'top' | 'cover' {
   const record = mediaRecord(path);

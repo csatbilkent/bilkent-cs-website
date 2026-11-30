@@ -1,6 +1,6 @@
 ---
 /**
- * A person's photograph, cropped to a square around the most salient region.
+ * A person's photograph, uncropped; its frame crops it from the top so heads stay in view.
  * People without a photograph in the source get their initials. A photograph
  * that is in the source but missing from public/ gets the labelled placeholder
  * that the verification report counts, so a missing file never passes for
@@ -27,7 +27,7 @@ const initials = [words[0], words.at(-1)].filter(Boolean).map((w) => w![0]).join
 {!src ? (
   <span class="avatar" aria-hidden="true">{initials}</span>
 ) : hasMedia(src) ? (
-  <Picture src={src} alt="" sizes={sizes} square loading={loading} />
+  <Picture src={src} alt="" sizes={sizes} loading={loading} />
 ) : (
   <Fragment set:html={missingMediaHtml({ src, alt: name, label: t(lang, 'media.photoMissing'), variant: 'photo' })} />
 )}
