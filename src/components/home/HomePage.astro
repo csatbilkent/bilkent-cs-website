@@ -9,12 +9,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DateBox from '@/components/DateBox.astro';
 import Icon from '@/components/Icon.astro';
 import Picture from '@/components/Picture.astro';
-import Portrait from '@/components/Portrait.astro';
 import { homeQuickLinks, isGroup, localize, mainNav } from '@/config/navigation';
 import { homeInfoCards } from '@/config/site';
 import { categories } from '@/config/categories';
 import { formatDate, leadImage, shortExcerpt } from '@/lib/content';
-import { archivePath, directory, facts, latestIn, missionStatement, pagePath, researchAreas } from '@/lib/data';
+import { archivePath, facts, latestIn, missionStatement, pagePath, researchAreas } from '@/lib/data';
 import { frameFit, hasMedia } from '@/lib/images';
 import { missingMediaHtml } from '@/lib/placeholder';
 import { href, isExternal } from '@/lib/url';
@@ -32,8 +31,6 @@ const [featured, ...moreAnnouncements] = await latestIn('announcements', lang, 6
 const news = await latestIn('news', lang, 5);
 const areas = await researchAreas(lang);
 const figures = await facts(lang);
-const profiles = await directory(pagePath.faculty[lang], lang);
-const faces = profiles.filter((p) => hasMedia(p.photo)).slice(0, 8);
 const featuredImage = featured ? leadImage(featured) : null;
 const index = await getSiteIndex();
 const titleOf = (path: string) => index.pages.find((p) => p.path === path)?.title ?? '';
@@ -219,24 +216,4 @@ const education = mainNav.filter(isGroup).find((g) => g.children.some((c) => loc
       </div>
     </div>
   </section>
-
-  {faces.length > 0 && (
-    <section class="section section--alt" aria-labelledby="faculty-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="faculty-title">{titleOf(pagePath.faculty[lang])}</h2>
-          <a class="link-arrow" href={href(pagePath.faculty[lang])}>{t(lang, 'home.allFaculty', { count: profiles.length })} <Icon name="arrowRight" size={18} /></a>
-        </div>
-        <ul class="faces" role="list">
-          {faces.map((p) => (
-            <li class="face">
-              <Portrait src={p.photo} name={p.name} sizes="(min-width: 64em) 12vw, 40vw" lang={lang} />
-              <p class="face__name"><a href={href(pagePath.faculty[lang])}>{p.name}</a></p>
-              <p class="face__title">{p.title}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
 </BaseLayout>
