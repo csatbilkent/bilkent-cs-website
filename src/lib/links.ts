@@ -16,7 +16,7 @@ export interface LinkIndex {
 }
 
 export type ResolvedLink =
-  | { kind: 'internal'; path: string; suffix: string; alias?: string }
+  | { kind: 'internal'; path: string; suffix: string; alias?: string; fix?: LinkFix }
   | { kind: 'media'; path: string; available: boolean; legacyUrl: string }
   | { kind: 'external'; url: string; fix?: LinkFix }
   | { kind: 'fragment'; id: string }
@@ -36,7 +36,14 @@ export function normalizePath(path: string): string {
 export function resolveHref(raw: string, index: LinkIndex): ResolvedLink {
   const href = raw.trim();
   const fix = linkFixes[href];
-  if (fix) return { kind: 'external', url: fix.to, fix };
+  if (fix) {
+    // A fix to a path of this site is resolved like any internal link (so it gets the base path).
+    if (fix.to.startsWith('/')) {
+      const target = resolveHref(fix.to, index);
+      return target.kind === 'internal' ? { ...target, fix } : target;
+    }
+    return { kind: 'external', url: fix.to, fix };
+  }
   // External pages confirmed gone: keep the text, drop the link.
   if (deadLinks[href]) return { kind: 'unresolved', original: raw };
 

@@ -436,7 +436,8 @@ const trPages = new Set(pages.filter((p) => p.lang === 'tr').map((p) => p.path))
 function expectedTarget(href: string): Target {
   const raw = href.trim();
   if (!raw || /^(mailto|tel):/i.test(raw) || raw.startsWith('#')) return { kind: 'skip' };
-  if (linkFixes[raw]) return { kind: 'external', url: linkFixes[raw]!.to };
+  const fix = linkFixes[raw];
+  if (fix) return fix.to.startsWith('/') ? expectedTarget(fix.to) : { kind: 'external', url: fix.to };
   if (deadLinks[raw]) return { kind: 'unresolved' };
   const stripped = raw.replace(LEGACY, '');
   const local = stripped !== raw && !stripped.startsWith('/') ? `/${stripped}` : stripped;

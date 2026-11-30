@@ -119,6 +119,7 @@ function rewriteLinks($: CheerioAPI, { lang, index }: TransformOptions): void {
     switch (link.kind) {
       case 'internal': {
         $el.attr('href', withBase(link.path) + link.suffix);
+        if (link.fix) $el.attr('data-link-fixed', original);
         // Mark links that lead to a page in the other language.
         const targetLang = index.langOf.get(link.path);
         if (targetLang && targetLang !== lang) {

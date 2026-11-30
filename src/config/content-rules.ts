@@ -15,6 +15,32 @@ export const linkFixes: Record<string, LinkFix> = {
     to: 'https://tr.linkedin.com/pub/huseyin-ozgur-tan-phd/11/19a/285',
     reason: 'The source omits "https://", so on the live site the link resolves to a 404 under w3.cs.bilkent.edu.tr.',
   },
+  // The table of contents of the page rewritten on 2026-11-10 still points to the
+  // sections of the old long version, which the new page does not have (on the live
+  // site too). Until the page is fixed in WordPress, they lead to the page itself.
+  // Original links, to restore once the sections exist again (then delete this rule):
+  //   /tr/universite-adaylarina/#sunum       Meslek Tanıtım Sunumu
+  //   /tr/universite-adaylarina/#whatis      Bilgisayar Mühendisliği Nedir?
+  //   /tr/universite-adaylarina/#domains     Bilgisayar Mühendisleri Nerelerde Çalışabilir?
+  //   /tr/universite-adaylarina/#whycs       Neden Bilgisayar Mühendisliği?
+  //   /tr/universite-adaylarina/#whybilkent  Neden Bilkent Üniversitesi Bilgisayar Mühendisliği?
+  //   /tr/universite-adaylarina/#education   Bilkent Üniversitesinde Bilgisayar Mühendisliği Eğitimi
+  //   /tr/universite-adaylarina/#exchange    Değişim Programları
+  //   /tr/universite-adaylarina/#diploma     Diploma
+  //   /tr/universite-adaylarina/#aftergrad   Mezuniyetten Sonra
+  //   /tr/universite-adaylarina/#research    Bilgisayar Mühendisliğinde Araştırma Alanlarından Bazıları
+  //   /tr/universite-adaylarina/#alumni      Mezunlarımızdan Mesajlar
+  // Each corrected link also keeps its original href in a data-link-fixed attribute,
+  // and `npm run verify` lists them under "Corrected links" in reports/link-report.md.
+  ...Object.fromEntries(
+    ['sunum', 'whatis', 'domains', 'whycs', 'whybilkent', 'education', 'exchange', 'diploma', 'aftergrad', 'research', 'alumni'].map((id) => [
+      `/tr/universite-adaylarina/#${id}`,
+      {
+        to: '/tr/universite-adaylarina/',
+        reason: `Section "#${id}" does not exist on the rewritten page (it was on the old long version); links to the page itself until it is fixed in WordPress.`,
+      },
+    ]),
+  ),
 };
 
 /**
