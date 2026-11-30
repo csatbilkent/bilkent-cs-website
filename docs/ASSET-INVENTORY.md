@@ -11,19 +11,18 @@ All media files were copied read-only from the public website (`https://w3.cs.bi
 | Photo of a graduate student | 120 | 2.4 MB |
 | News or announcement image | 88 | 69.9 MB |
 | Photo of a faculty member | 23 | 5.2 MB |
-| Page image | 22 | 6.6 MB |
 | Photo of an instructor | 9 | 1.1 MB |
 | Photo of a part-time instructor | 8 | 0.9 MB |
 | Photo of a retired faculty member | 5 | 0.4 MB |
-| Photo of administrative staff | 4 | 0.8 MB |
+| Photo of administrative staff | 4 | 1.4 MB |
 | Homepage image | 3 | 0.2 MB |
 | Logo | 2 | 0.1 MB |
+| Page image | 2 | 0.1 MB |
 | Document (PDF) | 1 | 12.2 MB |
-| Photo of staff | 1 | 0.6 MB |
-| **Originals in `public/wp-content/uploads/`** | **286** | **100.5 MB** |
-| Generated WebP variants (build output) | 980 | 35.3 MB |
+| **Originals in `public/wp-content/uploads/`** | **265** | **94.0 MB** |
+| Generated WebP variants (build output) | 893 | 33.5 MB |
 
-Images that carry information (charts, curriculum tables, posters, award photographs): **32** have a text alternative written for this site in `src/config/image-text.ts`, 25 of them with a full text version below the image. Images whose source gives no alternative text and that are decorative or explained by the surrounding text (mostly portraits next to the person's name): **238**; the page marks them as decorative.
+Images that carry information (charts, curriculum tables, posters, award photographs): **28** have a text alternative written for this site in `src/config/image-text.ts`, 22 of them with a full text version below the image. Images whose source gives no alternative text and that are decorative or explained by the surrounding text (mostly portraits next to the person's name): **222**; the page marks them as decorative.
 
 ## Other bundled assets
 
@@ -52,12 +51,7 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2023/04/ayisigi.sevdik-1182x1536.jpg` | JPG | 157 KB | 1182×1536 | Photo of an instructor | – | /instructors/, /tr/ogretim-gorevlileri/ |
 | `2023/04/ayisigi.sevdik-1539x2000.jpg` | JPG | 242 KB | 1539×2000 | Photo of an instructor | – | /instructors/, /tr/ogretim-gorevlileri/ |
 | `2023/04/aykanat.jpg` | JPG | 14 KB | 160×200 | News or announcement image | no | /tr/haberler/prof-cevdet-aykanat-tubitak-1001-destegi-aldi/, /news/prof-cevdet-aykanat-received-tubitak-1001-support/ |
-| `2023/04/beguncinar.jpeg` | JPEG | 16 KB | 129×138 | Photo of administrative staff | yes | /administrative/, /tr/idari/ |
-| `2023/04/bertanari.jpg` | JPG | 10 KB | 248×290 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/bilgeacun.jpg` | JPG | 336 KB | 607×849 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/caglargunyakti.png` | PNG | 1026 KB | 714×904 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/calkan.jpg` | JPG | 21 KB | 160×200 | News or announcement image | no | /tr/haberler/doc-dr-can-alkan-avrupa-komisyonundan-destek-aldi/, /news/assoc-prof-can-alkan-received-grant-from-european-commission/ |
-| `2023/04/canaran.jpeg` | JPEG | 1825 KB | 130×130 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/celikb.jpg` | JPG | 12 KB | 160×200 | Photo of administrative staff | yes | /administrative/, /tr/idari/, /staff/, /tr/personel/ |
 | `2023/04/cicek.jpg` | JPG | 17 KB | 160×200 | News or announcement image | no | /tr/haberler/dr-ercument-cicek-bilkent-ogretimde-ustun-basari-odulu-aldi/, /news/dr-ercument-cicek-received-the-bilkent-distinguished-teaching-award/, /tr/haberler/dr-ercument-cicek-genopri2021-es-baskani/, /news/dr-ercument-cicek-will-co-chair-at-genopri21/ |
 | `2023/04/dibeklioglu.jpg` | JPG | 31 KB | 150×187 | News or announcement image | no | /news/three-faculty-members-receive-tubitak-1001-grant/, /news/ai-and-machine-learning-course-to-highschool-students/, /tr/haberler/liselilere-yapay-zeka-ve-makine-ogrenmesi-konusunda-egitim/ |
@@ -65,16 +59,8 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2023/04/eraytuzun.jpg` | JPG | 621 KB | 1161×1389 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/, /tr/haberler/dr-eray-tuzun-uluslararasi-yazilim-muhendisligi-arastirma-agi-isern/, /tr/haberler/dr-eray-tuzune-tubitak-3501-proje-destegi/ |
 | `2023/04/fazlican.jpg` | JPG | 13 KB | 160×200 | News or announcement image | no | /tr/haberler/uc-ogretim-uyemizin-tubitak-1001-proje-onerileri-kabul-oldu/, /news/three-faculty-members-receive-tubitak-1001-grant/ |
 | `2023/04/gudukbay.jpg` | JPG | 13 KB | 160×200 | News or announcement image | no | /tr/haberler/uc-ogretim-uyemizin-tubitak-1001-proje-onerileri-kabul-oldu/, /news/three-faculty-members-receive-tubitak-1001-grant/ |
-| `2023/04/guherkayali.jpg` | JPG | 46 KB | 261×311 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/ilkerkuruoz.jpg` | JPG | 3 KB | 112×128 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/ipeksozen.jpg` | JPG | 30 KB | 160×200 | Photo of an instructor | no | /instructors/, /tr/ogretim-gorevlileri/ |
-| `2023/04/kambizaghili.jpg` | JPG | 73 KB | 451×547 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/korpeoglu.jpg` | JPG | 68 KB | 514×716 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/ |
-| `2023/04/lemanakoglu.jpeg` | JPEG | 1379 KB | 1039×1423 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/leventkoc.jpg` | JPG | 11 KB | 165×189 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/miraykas.jpg` | JPG | 10 KB | 126×167 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/narinemeksiz.jpg` | JPG | 8 KB | 226×239 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/ozeraydemir.jpg` | JPG | 51 KB | 476×476 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/ozgur-768x946.jpg` | JPG | 93 KB | 768×946 | Photo of a faculty member | – | /faculty-members/, /tr/ogretim-uyeleri/ |
 | `2023/04/ozgur.jpg` | JPG | 245 KB | 998×1229 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/, /tr/haberler/dr-ogr-uyesi-ozgur-s-oguze-tubitak-1001-proje-destegi/, /news/assist-prof-dr-ozgur-s-oguz-received-a-tubitak-1001-grant/, /tr/haberler/dr-ozgur-s-oguz-aramiza-katildi/, /news/dr-ozgur-s-oguz-joined-our-department/ |
 | `2023/04/ozturk.jpg` | JPG | 19 KB | 160×200 | News or announcement image | no | /tr/haberler/prof-ozcan-ozturkun-huawei-ile-is-birligi-tubitak-1505-destegi-aldi/, /news/prof-ozcan-ozturks-project-with-huawei-received-tubitak-1505-funding/ |
@@ -84,11 +70,7 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2023/04/saksoy-1.jpg` | JPG | 9 KB | 160×200 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/, /news/ai-and-machine-learning-course-to-highschool-students/, /tr/haberler/liselilere-yapay-zeka-ve-makine-ogrenmesi-konusunda-egitim/, /news/selim-aksoy-promoted-to-the-rank-of-full-professor/, /tr/haberler/selim-aksoyun-profesorluge-terfisi/ |
 | `2023/04/sezerinkara.png` | PNG | 51 KB | 150×184 | Photo of administrative staff | yes | /administrative/, /tr/idari/, /staff/, /tr/personel/ |
 | `2023/04/shervin.jpg` | JPG | 24 KB | 158×199 | News or announcement image | no | /tr/haberler/dr-shervin-rahimzadeh-arashlooun-tubitak-1001-projesi-kabul-edildi/, /news/dr-shervin-rahimzadeh-arashloo-is-accepted-by-tubitak-1001/ |
-| `2023/04/sibeladali.jpg` | JPG | 370 KB | 1057×1057 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/suhaonay.jpeg` | JPEG | 96 KB | 800×800 | Page image | no | /tr/universite-adaylarina/ |
-| `2023/04/suleymancetintas.png` | PNG | 197 KB | 518×706 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/04/ugur.jpg` | JPG | 28 KB | 160×199 | News or announcement image | no | /news/prof-dr-ugur-dogrusoz-received-a-tubitak-1001-grant/, /tr/haberler/prof-dr-ugur-dogrusoze-tubitak-1001-proje-destegi/, /tr/haberler/prof-dogrusoz-tubitak-destegi-aldi/ |
-| `2023/04/ugurcetintemel.png` | PNG | 550 KB | 511×512 | Page image | no | /tr/universite-adaylarina/ |
 | `2023/05/abet-eng.png` | PNG | 26 KB | 1262×372 | Logo | – | homepage card “ABET” |
 | `2023/05/alpersarikan.png` | PNG | 243 KB | 375×375 | Photo of a part-time instructor | no | /part-time-instructors/, /tr/yari-zamanli/ |
 | `2023/05/bilkent-2021.jpg` | JPG | 3182 KB | 1772×1137 | News or announcement image | no | /news/alumni-donations-fund-scholarships-for-computer-engineering-students/, /tr/haberler/mezunlarimizin-bagislari-ile-bilgisayar-muhendisligi-ogrencilerimize-destek/ |
@@ -143,7 +125,6 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2024/05/csfair2024_awards_team-scaled.jpg` | JPG | 729 KB | 1521×2560 | News or announcement image | added, with text version | /tr/duyurular/cs-fair-2024-4/, /announcements/cs-fair-2024-3/ |
 | `2024/05/csfair2024_ceremony-scaled.jpg` | JPG | 293 KB | 2560×801 | News or announcement image | no | /tr/duyurular/cs-fair-2024-4/, /announcements/cs-fair-2024-3/ |
 | `2024/05/csfair2024_sponsors-scaled.jpg` | JPG | 878 KB | 2235×2560 | News or announcement image | added, with text version | /tr/duyurular/cs-fair-2024-4/, /announcements/cs-fair-2024-3/ |
-| `2024/06/ahmetkara-1.jpg` | JPG | 7 KB | 150×200 | Page image | no | /tr/universite-adaylarina/ |
 | `2024/07/ucla_comp_gen_2024.jpg` | JPG | 214 KB | 960×1075 | News or announcement image | no | /tr/haberler/bilkent-cs-ucla-hesaplamali-genomik-yaz-enstitusu-2024/, /news/bilkent-cs-ucla-computational-genomics-summer-institute-2024/ |
 | `2024/09/DorukOner.jpg` | JPG | 135 KB | 398×531 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/ |
 | `2024/09/ayisigi_basak_sevdik_calli.jpg` | JPG | 602 KB | 1889×2171 | Photo of an instructor | no | /instructors/, /tr/ogretim-gorevlileri/ |
@@ -181,9 +162,6 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2025/07/cgsi2025-1-scaled.jpg` | JPG | 367 KB | 2560×1582 | News or announcement image | no | /tr/haberler/bilkentli-arastirmacilar-ucla-hesaplamali-genomik-yaz-enstitusunde-calismalarini-sundu/, /news/bilkent-cs-researchers-showcase-work-at-ucla-computational-genomics-summer-institute/ |
 | `2025/07/cgsi2025-2.jpg` | JPG | 661 KB | 1600×1200 | News or announcement image | no | /tr/haberler/bilkentli-arastirmacilar-ucla-hesaplamali-genomik-yaz-enstitusunde-calismalarini-sundu/, /news/bilkent-cs-researchers-showcase-work-at-ucla-computational-genomics-summer-institute/ |
 | `2025/07/curriculum_final.png` | PNG | 769 KB | 4961×7016 | News or announcement image | added, with text version | /tr/haberler/bilgisayar-muhendisligi-yeni-lisans-mufredati/, /news/new-undergraduate-curriculum-for-computer-engineering/ |
-| `2025/07/mezunlar_sektor_dagilim.png` | PNG | 363 KB | 1023×484 | Page image | added, with text version | /tr/universite-adaylarina/ |
-| `2025/07/mezunlar_ulke_dagilim.png` | PNG | 130 KB | 1063×481 | Page image | added, with text version | /tr/universite-adaylarina/ |
-| `2025/07/mufredat.png` | PNG | 51 KB | 1111×462 | Page image | added, with text version | /tr/universite-adaylarina/ |
 | `2025/07/prerequisites_fall25.jpeg` | JPEG | 112 KB | 640×462 | News or announcement image | added, with text version | /tr/haberler/bilgisayar-muhendisligi-yeni-lisans-mufredati/, /news/new-undergraduate-curriculum-for-computer-engineering/ |
 | `2025/08/ozgur_ulusoy.jpg` | JPG | 1357 KB | 1755×2169 | News or announcement image | no | /tr/haberler/prof-dr-ozgur-ulusoya-tubitak-1001-proje-destegi/, /news/prof-dr-ozgur-ulusoy-received-a-tubitak-1001-grant/ |
 | `2025/09/abdullah_talayhan.jpeg` | JPEG | 11 KB | 150×200 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/ |
@@ -200,7 +178,6 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2026/05/oulusoy.jpg` | JPG | 719 KB | 2243×2160 | Photo of administrative staff | no | /administrative/, /tr/idari/, /faculty-members/, /tr/ogretim-uyeleri/ |
 | `2026/06/2606_cs390490_animation.gif` | GIF | 7717 KB | 2600×740 | News or announcement image | added | /tr/duyurular/lisans-arastirma-olanaklari-bahar-2026/, /announcements/undergraduate-research-opportunities-spring-2026/ |
 | `2026/06/mahmoody.jpeg` | JPEG | 47 KB | 480×591 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/, /tr/haberler/prof-dr-mohammad-mahmoodyye-tubitak-2232-proje-destegi/, /news/prof-dr-mohammad-mahmoody-received-a-tubitak-2232-grant/ |
-| `2026/07/CS2026.jpg` | JPG | 87 KB | 958×540 | Page image | added | /tr/universite-adaylarina/ |
 | `2026/07/yusuf.jpeg` | JPEG | 44 KB | 375×431 | Photo of a faculty member | no | /faculty-members/, /tr/ogretim-uyeleri/, /tr/haberler/prof-dr-yusuf-sahilliogluna-tubitak-1001-proje-destegi/, /news/prof-dr-yusuf-sahillioglu-received-a-tubitak-1001-grant/ |
 | `2026/08/cs_faculty_agentic_coding-scaled.jpeg` | JPEG | 443 KB | 2560×1920 | News or announcement image | no | /news/bilkent-cs-faculty-discuss-the-future-of-computer-science-education-in-the-era-of-agentic-coding/ |
 | `2026/10/20602143.jpg` | JPG | 20 KB | 150×200 | Photo of a graduate student | no | /graduate-students/, /tr/lisansustu-ogrenciler/ |
@@ -326,4 +303,5 @@ No external images, fonts, scripts or analytics are loaded. Embedded videos and 
 | `2026/10/Class-Representatives_photo-1-scaled.jpg` | JPG | 419 KB | 2560×1928 | News or announcement image | no | /tr/duyurular/department-chair-meets-with-class-representatives-2/ |
 | `2026/10/Class-Representatives_photo-scaled.jpg` | JPG | 419 KB | 2560×1928 | News or announcement image | no | /announcements/department-chair-meets-with-class-representatives/ |
 | `2026/10/Huseyin_Acacak.jpeg` | JPEG | 26 KB | 284×284 | Photo of a part-time instructor | no | /part-time-instructors/, /tr/yari-zamanli/ |
-| `2026/10/beguncinar.jpeg` | JPEG | 615 KB | 1630×2352 | Photo of staff | yes | /staff/, /tr/personel/ |
+| `2026/10/beguncinar.jpeg` | JPEG | 615 KB | 1630×2352 | Photo of administrative staff | yes | /administrative/, /tr/idari/, /staff/, /tr/personel/ |
+| `2026/11/image.jpeg` | JPEG | 8 KB | 150×200 | Page image | no | /tr/universite-adaylarina/ |

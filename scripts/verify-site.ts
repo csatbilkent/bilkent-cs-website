@@ -123,6 +123,8 @@ function sourceDom(html: string): CheerioAPI {
 
 function sourceText(html: string): string {
   const $ = sourceDom(html);
+  // CSS and scripts pasted into a page (e.g. /instructor-positions/) are code, not visible text.
+  $('style, script').remove();
   $('span.e-mail[data-user]').each((_, el) => {
     $(el).replaceWith(` ${$(el).attr('data-user')}@${$(el).attr('data-website')} `);
   });

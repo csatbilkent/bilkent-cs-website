@@ -106,8 +106,8 @@ export const utilityNav: NavItem[] = [
 
 /** Buttons beside the news feed on the live homepage. */
 export const homeQuickLinks: NavLink[] = [
-  // The live button points to the Turkish prospective-students letter on both language versions.
-  { label: { en: 'Undergraduate Program', tr: 'Lisans Programı' }, href: '/tr/universite-adaylarina/', targetLang: 'tr' },
+  // Each language goes to its own version of the page (a translation pair since 2026-11-10).
+  { label: { en: 'Undergraduate Program', tr: 'Lisans Programı' }, href: { en: '/undergraduate-programs/', tr: '/tr/universite-adaylarina/' } },
   { label: { en: 'Graduate Programs', tr: 'Lisansüstü Programlar' }, href: '/graduate-programs/', targetLang: 'en' },
   { label: { en: 'Open Faculty Positions', tr: 'Öğretim Üyesi Pozisyonları' }, href: 'https://stars.bilkent.edu.tr/staffapp/CS_FACULTY' },
   { label: { en: 'Open Instructor Positions', tr: 'Öğretim Görevlisi Pozisyonları' }, href: '/instructor-positions/', targetLang: 'en' },

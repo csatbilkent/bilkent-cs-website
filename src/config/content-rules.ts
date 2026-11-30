@@ -114,6 +114,16 @@ export const translationOverrides: Array<[en: string, tr: string]> = [
 ];
 
 /**
+ * Published WordPress pages and posts deliberately left out of the new site,
+ * by path. `npm run dataset:prepare` drops them from the dataset and counts
+ * them in migration/source/README.md.
+ */
+export const excludedContent: Record<string, string> = {
+  '/tr/universite-adaylarina2/':
+    'Old long version of "Üniversite Adaylarına", kept on the live site after the page was rewritten on 2026-11-10. The current version is /tr/universite-adaylarina/ (English: /undergraduate-programs/).',
+};
+
+/**
  * Turkish pages whose body is written in English (same as on the live site).
  * Their content is marked lang="en" so screen readers pronounce it correctly.
  */

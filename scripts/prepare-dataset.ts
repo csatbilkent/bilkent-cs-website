@@ -22,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { load } from 'cheerio';
+import { excludedContent } from '../src/config/content-rules';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'migration', 'source', 'public_content.json');
@@ -121,6 +122,15 @@ export interface Prepared {
 /** Filters a WXR export or a content pack (as text) into the dataset. */
 export function prepare(text: string): Prepared {
   const { dataset, excluded } = text.trimStart().startsWith('<') ? fromWxr(text) : { dataset: JSON.parse(text) as Dataset, excluded: {} };
+  // Published items left out on purpose (src/config/content-rules.ts › excludedContent).
+  for (const key of ['published_pages', 'published_posts'] as const) {
+    dataset[key] = dataset[key].filter((item) => {
+      const path = decodeURIComponent(item.original_url.replace(/^https?:\/\/[^/]+/, ''));
+      if (!(path in excludedContent)) return true;
+      excluded['excluded by content rule'] = (excluded['excluded by content rule'] ?? 0) + 1;
+      return false;
+    });
+  }
   const removed: Array<[string, number]> = [];
   for (const list of [dataset.published_pages, dataset.published_posts, dataset.published_navigation_records]) {
     for (const item of list) {

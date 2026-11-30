@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| Source | WordPress WXR export 2026-11-01 (`public_content.json`) |
-| SHA-256 of the source file | `4589c471b1f8e0fd9414360016695b3a1c14f8b000b26be524607429d020b780` |
-| SHA-256 of public_content.json | `02ae655bf3e92d0660f3e1ee8f3de61cd49e56d83935b7b5034a9c650174ab49` |
-| Published pages | 67 |
+| Source | WordPress WXR export 2026-11-30 (`bilkentuniversitycomputerengineeringdepartment.WordPress.2026-11-30.xml`) |
+| SHA-256 of the source file | `4eb4d433feb583e3351a1136f6e52605a8d8dffe7585078afa9fe19432fe14cb` |
+| SHA-256 of public_content.json | `f7f1ea0cd2eba4ec9e2cb8b98c47625d96d886f8fdea99b33a0d51293e8c8c31` |
+| Published pages | 68 |
 | Published posts | 164 |
 | Navigation records | 3 |
 
@@ -16,7 +16,7 @@
 - Only published pages, posts and navigation records are kept. Private, draft, pending, scheduled, trashed and password-protected items, attachments and every other record type are dropped.
 - HTML comments other than WordPress block delimiters are removed. On the live site they hide content (for example entries for former staff) that must not be republished. The removed text is not recorded anywhere in this repository.
 
-The source file was already a filtered pack of published content.
+Records left out of the source file: excluded by content rule: 1; status draft: 1; status private: 11; type attachment: 509; type wp_block: 1; type wp_global_styles: 1; type wp_template: 4; type wp_template_part: 3.
 
 HTML comments removed: 19, on `/staff/` (3), `/tr/personel/` (6), `/part-time-instructors/` (5), `/tr/yari-zamanli/` (5).
 
