@@ -1,0 +1,17 @@
+{
+  "name": "Ayışığı Başak Sevdik Çallı",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2024/09/ayisigi_basak_sevdik_calli.jpg",
+  "email": "ayisigi.sevdik@bilkent.edu.tr",
+  "office": "EA 408",
+  "phone": "(312) 290 2052",
+  "homepage": "https://asevdik.wixsite.com/website",
+  "interests": {
+    "en": "Cognitive science, programming languages, algorithms",
+    "tr": "Cognitive science, programming languages, algorithms"
+  },
+  "order": 30
+}

@@ -1,9 +1,12 @@
 /**
- * Verifies the built site (dist/) against the WordPress export and against
- * evidence recorded from the live site (migration/reference/live-urls.json).
+ * Verifies the built site (dist/) against its sources: the WordPress export
+ * for pages, the admin panel's files for news, announcements and people
+ * (src/content/posts/, src/content/people/), and evidence recorded from the
+ * live site (migration/reference/live-urls.json).
  * It does not use the site's routing or link code, so a bug there cannot hide
- * itself. The only project input it reads is src/config/content-rules.ts: the
- * list of deliberate content decisions, which the reports list explicitly.
+ * itself. Besides the sources it reads src/config/content-rules.ts (the
+ * deliberate content decisions, which the reports list explicitly) and the
+ * people-page configuration.
  *
  *   1. routes        – every page, post, archive page and redirect exists,
  *                      with the right language, title, canonical URL and h1;
@@ -36,6 +39,8 @@ import {
   deadLinks,
 } from '../src/config/content-rules';
 import { imageText } from '../src/config/image-text';
+import { groupOfPage } from '../src/config/people';
+import { loadPeople, loadPosts, peopleOn, pick } from '../src/lib/cms';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = process.env.VERIFY_DIST ?? join(ROOT, 'dist');
@@ -66,7 +71,9 @@ interface Fixture {
 }
 
 const pages = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/pages.json'), 'utf8')) as Entry[];
-const posts = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/posts.json'), 'utf8')) as Entry[];
+// News and announcements: the admin panel's files are their source.
+const posts = loadPosts(ROOT) as Entry[];
+const people = loadPeople(ROOT);
 const fixture = JSON.parse(readFileSync(join(ROOT, 'migration/reference/live-urls.json'), 'utf8')) as Fixture;
 const entries = [...pages, ...posts];
 const PER_PAGE = fixture.postsPerPage.value;
@@ -258,6 +265,8 @@ interface PageScan {
 const scans = new Map<string, PageScan>();
 for (const file of listHtml(DIST)) {
   const route = routeOf(file);
+  // The admin panel (public/admin/) is a separate application, not a page of the site.
+  if (route.startsWith('/admin/')) continue;
   const $ = load(readFileSync(file, 'utf8'));
   const refresh = $('meta[http-equiv="refresh"]').attr('content');
   scans.set(route, { route, $, redirect: refresh?.split('url=')[1] });
@@ -470,7 +479,8 @@ const linkText = (text: string) => plainPunct(text).toLowerCase();
 
 for (const e of entries) {
   const scan = scans.get(e.path);
-  if (!scan) continue;
+  // People pages are built from the person files (their links are checked for existence above).
+  if (!scan || peoplePages.has(e.path)) continue;
   const $s = sourceDom(e.html);
   const sourceLinks = $s('a[href]')
     .toArray()
@@ -523,26 +533,34 @@ const parity: ParityResult[] = [];
 for (const e of entries) {
   const scan = scans.get(e.path);
   if (!scan) continue;
+  // People pages are built from the person files; they are checked below.
+  if (peoplePages.has(e.path)) continue;
   const src = tokens(`${plainPunct(e.title)} ${sourceText(e.html)}`);
   const missing = orderedMissing(src, tokens(renderedText(scan.$)));
   const context = missing.slice(0, 5).map(({ at }) => `…${src.slice(Math.max(0, at - 4), at + 4).join(' ')}… (“${src[at]}”)`);
   parity.push({ path: e.path, sourceWords: src.length, missing: missing.length, context, ok: missing.length === 0 });
 }
 
-// People directories: one named card per source entry.
-const peopleResults: Array<{ path: string; entries: number; cards: number; unnamed: number; ok: boolean }> = [];
+// People directories: one card per person file, in order, with the person's name and details.
+const peopleResults: Array<{ path: string; entries: number; cards: number; unnamed: number; ok: boolean; problems: string[] }> = [];
 for (const path of peoplePages) {
-  const e = pages.find((p) => p.path === path);
+  const group = groupOfPage(path);
   const scan = scans.get(path);
-  if (!e || !scan) continue;
-  const $ = sourceDom(e.html);
-  const sourceEntries = ($.html() ?? '').split(/<hr\b[^>]*>/i).filter((chunk) => {
-    const $c = load(chunk, null, false);
-    return $c.root().text().trim() !== '' || $c('img').length > 0;
-  }).length;
-  const cards = scan.$('li.person');
-  const unnamed = cards.filter((_, el) => !scan.$(el).find('.person__name').text().trim()).length;
-  peopleResults.push({ path, entries: sourceEntries, cards: cards.length, unnamed, ok: sourceEntries === cards.length && unnamed === 0 });
+  if (!group || !scan) continue;
+  const listed = peopleOn(people, group.key, group.lang);
+  const cards = scan.$('li.person').toArray();
+  const unnamed = cards.filter((el) => !scan.$(el).find('.person__name').text().trim()).length;
+  const problems: string[] = [];
+  listed.forEach((person, i) => {
+    const card = cards[i];
+    if (!card) return;
+    const want = [pick(person.role, group.lang), pick(person.title, group.lang), person.name, pick(person.program, group.lang), person.office, person.advisor, pick(person.interests, group.lang)].filter(Boolean).join(' ');
+    const missing = orderedMissing(tokens(plainPunct(want)), tokens(plainPunct(spaced(scan.$, scan.$(card).clone()))));
+    if (missing.length) problems.push(`${person.id}: ${missing.slice(0, 3).map((m) => m.token).join(', ')} not on card ${i + 1}`);
+    const email = scan.$(card).find('span.email');
+    if (person.email && !email.toArray().some((el) => `${scan.$(el).attr('data-user')}@${scan.$(el).attr('data-domain')}` === person.email)) problems.push(`${person.id}: e-mail not on card ${i + 1}`);
+  });
+  peopleResults.push({ path, entries: listed.length, cards: cards.length, unnamed, problems, ok: listed.length === cards.length && unnamed === 0 && problems.length === 0 });
 }
 
 // ---------------------------------------------------------------- 5. archives
@@ -848,7 +866,7 @@ writeFileSync(
     '',
     '## People directories',
     '',
-    md([['Page', 'Source entries', 'Cards', 'Cards without a name', 'Status'], ['---', '---:', '---:', '---:', '---'], ...peopleResults.map((p) => [code(p.path), String(p.entries), String(p.cards), String(p.unnamed), status(p.ok)])]),
+    md([['Page', 'Person files', 'Cards', 'Cards without a name', 'Problems', 'Status'], ['---', '---:', '---:', '---:', '---', '---'], ...peopleResults.map((p) => [code(p.path), String(p.entries), String(p.cards), String(p.unnamed), p.problems.slice(0, 3).join('<br>'), status(p.ok)])]),
     '',
     '## Excerpts',
     '',

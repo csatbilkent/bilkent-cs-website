@@ -1,0 +1,17 @@
+{
+  "name": "Cevdet Aykanat",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2024/09/aykanat-2024.jpg",
+  "email": "aykanat@cs.bilkent.edu.tr",
+  "office": "EA 520",
+  "phone": "(312) 290 1039",
+  "homepage": "http://www.cs.bilkent.edu.tr/~aykanat/doku.php",
+  "interests": {
+    "en": "High-Performance Computing (HPC). HPC for ML applications: tensor decomposition, matrix completion, SGD, GNN training. Graph/Hypergraph partitioning for complex objectives.",
+    "tr": "Yüksek başarımlı hesaplama (YBH), makine öğrenmesi uygulamaları için YBH, tensör ayrışımı, matris tamamlama, stokastik gradyan inişi, grafik sinir ağı eğitimi, karmaşık hedefler için çizge/hiperçizge bölütleme"
+  },
+  "order": 30
+}

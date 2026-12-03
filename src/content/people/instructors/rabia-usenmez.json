@@ -1,0 +1,13 @@
+{
+  "name": "Rabia Üşenmez",
+  "photo": "/wp-content/uploads/2023/04/rabiausenmez.jpg",
+  "email": "usenmez@bilkent.edu.tr",
+  "office": "EA 404",
+  "phone": "(312) 290 2604",
+  "homepage": "http://usenmez.bilkent.edu.tr/",
+  "interests": {
+    "en": "Computers and information processing",
+    "tr": "Computers and information processing"
+  },
+  "order": 70
+}

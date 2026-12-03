@@ -1,0 +1,17 @@
+{
+  "name": "Sinem Sav",
+  "title": {
+    "en": "Asst. Prof. Dr.",
+    "tr": "Dr. Öğr. Üyesi"
+  },
+  "photo": "/wp-content/uploads/2023/09/sinem_sav-1.jpeg",
+  "email": "sinem.sav@cs.bilkent.edu.tr",
+  "office": "EA 523",
+  "phone": "(312) 290 1267",
+  "homepage": "http://www.cs.bilkent.edu.tr/~sinem.sav/",
+  "interests": {
+    "en": "Applied security, privacy enhancing technologies, privacy-preserving machine learning, homomorphic encryption",
+    "tr": "Uygulamalı güvenlik, gizlilik arttırıcı teknolojiler, güvenlik kuruyucu makine öğrenmesi, homomorfik şifreleme"
+  },
+  "order": 170
+}

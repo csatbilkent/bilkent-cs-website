@@ -1,0 +1,17 @@
+{
+  "name": "Uğur Güdükbay",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2026/01/Ugur_Gudukbay.png",
+  "email": "gudukbay@cs.bilkent.edu.tr",
+  "office": "EA 403",
+  "phone": "(312) 290 1386",
+  "homepage": "http://www.cs.bilkent.edu.tr/~gudukbay/home.html",
+  "interests": {
+    "en": "Computer graphics, visualization, virtual reality, augmented reality, multimedia databases, computational geometry",
+    "tr": "Bilgisayar grafikleri, görselleştirme, sanal gerçeklik, artırılmış gerçeklik, çoklu ortam veritabanları, hesaplamalı geometri"
+  },
+  "order": 90
+}

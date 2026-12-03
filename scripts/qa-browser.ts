@@ -107,7 +107,8 @@ function serve() {
 function listRoutes(dir = DIST): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) return listRoutes(full);
+    // The admin panel (public/admin/) is a separate application, not a page of the site.
+    if (statSync(full).isDirectory()) return dir === DIST && name === 'admin' ? [] : listRoutes(full);
     if (name !== 'index.html') return [];
     if (/http-equiv="refresh"/.test(readFileSync(full, 'utf8'))) return [];
     return [`/${relative(DIST, dir).split('\\').join('/')}${dir === DIST ? '' : '/'}`.replace('//', '/')];

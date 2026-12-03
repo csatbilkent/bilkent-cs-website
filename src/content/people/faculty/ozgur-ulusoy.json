@@ -1,0 +1,17 @@
+{
+  "name": "Özgür Ulusoy",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2026/05/oulusoy.jpg",
+  "email": "oulusoy@cs.bilkent.edu.tr",
+  "office": "EA 402",
+  "phone": "(312) 290 15 77",
+  "homepage": "http://www.cs.bilkent.edu.tr/~oulusoy/",
+  "interests": {
+    "en": "Database systems, web information retrieval, mobile and peer to peer systems",
+    "tr": "Veritabanı sistemleri, ağda bilgi arama, mobil ve eşler arası sistemler"
+  },
+  "order": 200
+}

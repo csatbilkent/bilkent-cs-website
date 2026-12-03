@@ -1,0 +1,15 @@
+{
+  "name": "Ertuğrul Kartal Tabak",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2023/05/ertugrulkartaltabak.png",
+  "email": "tabak@cs.bilkent.tr",
+  "homepage": "https://www.linkedin.com/in/ertugrul-kartal-tabak-phd-05a23293/",
+  "interests": {
+    "en": "Algorithms, high-performance computing, software engineering, online learning, artificial intelligence, large language models",
+    "tr": "Algorithms, high-performance computing, software engineering, online learning, artificial intelligence, large language models"
+  },
+  "order": 80
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Bilkent CS @ UCLA Computational Genomics Summer Institute 2024",
+  "date": "2024-07-20T09:33:27",
+  "categories": [
+    "news"
+  ],
+  "body": "<figure class=\"wp-block-image size-full\"><img src=\"/wp-content/uploads/2024/07/ucla_comp_gen_2024.jpg\" alt=\"\" class=\"wp-image-2028\"/></figure>\n\n<p>Our faculty members Ercüment Çiçek and Can Alkan, and our graduate students Mehmet Alper Yılmaz, Ricardo Roman-Brenes and Klea Zambaku have attended UCLA Computational Genomics Summer Institute 2024 which is organized by the University of California in Los Angeles, USA. This collaborative endeavor aims to leverage community expertise in computational sciences towards advancing genomics, medical imaging, and electronic health records analysis. Bilkent team have attended a wide spectrum of talks that cover computational methods designed to solve problems in functional genomics, phylogenetics, population/statistical genetics and high throughput sequencing technologies. Ercüment Çiçek gave a tutorial on privacy challenges in genomic data sharing and Can Alkan gave a tutorial on accelerating read mapping through hardware/algorithm co-design and processing-in-memory technologies. Klea Zambaku presented her work on using bloom filters to detect copy number variations on long read sequencing data.</p>",
+  "wpId": 2027
+}

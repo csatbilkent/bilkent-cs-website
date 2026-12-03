@@ -1,0 +1,12 @@
+{
+  "name": "Sezerin Kara",
+  "role": {
+    "en": "Digital Laboratory Coordinator",
+    "tr": "Sayısal Laboratuvar Koordinatörü"
+  },
+  "photo": "/wp-content/uploads/2023/04/sezerinkara.png",
+  "email": "sezerin.kara@bilkent.edu.tr",
+  "office": "EAZ-04",
+  "phone": "(312) 290 1953",
+  "order": 30
+}

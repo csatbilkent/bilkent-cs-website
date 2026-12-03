@@ -1,0 +1,13 @@
+{
+  "name": "Berrin Çelik",
+  "role": {
+    "en": "Academic Student Coordinator",
+    "tr": "Akademik Öğrenci Koordinatorü"
+  },
+  "photo": "/wp-content/uploads/2023/04/celikb.jpg",
+  "email": "celikb@bilkent.edu.tr",
+  "office": "EA 506",
+  "phone": "(312) 290 3385",
+  "homepage": "http://ascu.bilkent.edu.tr/",
+  "order": 30
+}

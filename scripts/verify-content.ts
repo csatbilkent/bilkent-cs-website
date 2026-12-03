@@ -1,8 +1,9 @@
 /**
- * Checks the generated content (src/content/generated/*.json) against the
+ * Checks the generated pages (src/content/generated/pages.json) against the
  * filtered source dataset (migration/source/public_content.json), field by
- * field, without using the importer's code:
- *   - every published page and post has exactly one generated entry, and no
+ * field, without using the importer's code, and the admin panel's files
+ * (src/content/posts/, src/content/people/):
+ *   - every published page has exactly one generated entry, and no
  *     entry exists without a source item;
  *   - path, slug, language, parent, date, categories, translation group,
  *     title and excerpt match the source;
@@ -11,7 +12,10 @@
  *   - the media list matches the uploads the body references;
  *   - no hidden HTML comments and no unexpected fields are present;
  *   - the dataset is the one recorded in migration/source/README.md;
- *   - every file in public/wp-content/uploads/ is used, and every used file exists.
+ *   - every admin file can be read (required fields, known categories, Turkish
+ *     items point at an existing English item) and its images exist;
+ *   - every used file in public/wp-content/uploads/ exists. Files nothing uses
+ *     any more (e.g. the photo of a deleted news item) are listed as warnings.
  *
  *   npm run verify:content     (also runs the importer's --check and the dataset self-test)
  *
@@ -22,8 +26,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { join, relative, resolve } from 'node:path';
 import { load } from 'cheerio';
 import { categories } from '../src/config/categories';
+import { peopleGroups } from '../src/config/people';
 import { footerQuickLinks } from '../src/config/navigation';
 import { homeInfoCards, site } from '../src/config/site';
+import { loadPeople, loadPosts } from '../src/lib/cms';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const REPORTS = process.env.VERIFY_REPORTS ?? join(ROOT, 'reports');
@@ -106,7 +112,6 @@ const EXPECTED_FIELDS = ['blocks', 'categories', 'excerpt', 'flags', 'html', 'id
 let compared = 0;
 for (const [kind, items, file] of [
   ['page', dataset.published_pages, 'pages.json'],
-  ['post', dataset.published_posts, 'posts.json'],
 ] as const) {
   const generated = JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'generated', file), 'utf8')) as Entry[];
   const byId = new Map<number, Entry[]>();
@@ -158,23 +163,53 @@ for (const link of footerQuickLinks) {
   const href = typeof link.href === 'string' ? link.href : link.href.en;
   if (href.startsWith('/wp-content/uploads/')) used.add(href);
 }
-for (const file of ['pages.json', 'posts.json']) {
-  for (const e of JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'generated', file), 'utf8')) as Entry[]) e.media.forEach((m) => used.add(m));
+for (const e of JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'generated', 'pages.json'), 'utf8')) as Entry[]) e.media.forEach((m) => used.add(m));
+
+// ---------------------------------------------------------------- admin files
+let cmsPosts: ReturnType<typeof loadPosts> = [];
+let cmsPeople: ReturnType<typeof loadPeople> = [];
+try {
+  cmsPosts = loadPosts(ROOT);
+  cmsPeople = loadPeople(ROOT);
+} catch (error) {
+  fail('admin files', (error as Error).message);
+}
+const knownCategories = new Set(Object.keys(categories));
+for (const p of cmsPosts) {
+  for (const c of p.categories) if (!knownCategories.has(c)) fail(`post ${p.path}`, `unknown category "${c}"`);
+  if (/<!--/.test(p.html)) fail(`post ${p.path}`, 'body contains an HTML comment');
+  p.media.forEach((m) => used.add(m));
+}
+const paths = new Set<string>();
+for (const p of cmsPosts) {
+  if (paths.has(p.path)) fail(`post ${p.path}`, 'two items have this URL');
+  paths.add(p.path);
+}
+for (const person of cmsPeople) {
+  if (!(person.group in peopleGroups)) fail(`person ${person.id}`, `unknown group "${person.group}"`);
+  if (person.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(person.email)) fail(`person ${person.id}`, `e-mail "${person.email}" is not an address`);
+  if (person.homepage && !/^(https?:\/\/|\/)/.test(person.homepage)) fail(`person ${person.id}`, `homepage "${person.homepage}" must start with https:// or /`);
+  if (person.photo) used.add(person.photo);
 }
 const walk = (dir: string): string[] =>
   existsSync(dir) ? readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)])) : [];
 const shipped = new Set(walk(join(ROOT, 'public', 'wp-content', 'uploads')).map((f) => `/${relative(join(ROOT, 'public'), f).split('\\').join('/')}`));
 for (const m of used) if (!shipped.has(decodeURI(m)) && !shipped.has(m)) fail('media', `${m} is used but missing from public/`);
-for (const f of shipped) if (!used.has(f) && !used.has(encodeURI(f))) fail('media', `${f} is in public/ but nothing published uses it (remove it, or it may expose unpublished material)`);
+// Unused files are warnings: deleting a news item or a person in the admin leaves its photo behind.
+const unusedMedia = [...shipped].filter((f) => !used.has(f) && !used.has(encodeURI(f))).sort();
 
 // ---------------------------------------------------------------- report
 mkdirSync(REPORTS, { recursive: true });
 const md = [
   '# Generated content against the source dataset',
   '',
-  `Generated by \`npm run verify:content\`. ${compared} pages and posts compared field by field with \`migration/source/public_content.json\` (SHA-256 \`${actualHash}\`), and ${shipped.size} media files with what the content and templates use.`,
+  `Generated by \`npm run verify:content\`. ${compared} pages compared field by field with \`migration/source/public_content.json\` (SHA-256 \`${actualHash}\`), and ${shipped.size} media files with what the content and templates use.`,
   '',
-  problems.length ? `## Problems: ${problems.length}\n\n${problems.map((p) => `- ${p}`).join('\n')}` : 'No differences: every generated entry matches its source item, and every shipped media file is used.',
+  `Admin files: ${cmsPosts.length} news items and announcements, ${cmsPeople.length} people.`,
+  '',
+  problems.length ? `## Problems: ${problems.length}\n\n${problems.map((p) => `- ${p}`).join('\n')}` : 'No differences: every generated page matches its source item, and every admin file is valid.',
+  '',
+  unusedMedia.length ? `## Unused media files (warning): ${unusedMedia.length}\n\nNothing published uses these files. Remove them unless they are needed again; they are still public.\n\n${unusedMedia.map((f) => `- \`${f}\``).join('\n')}` : 'Every shipped media file is used.',
   '',
 ].join('\n');
 writeFileSync(join(REPORTS, 'content-source.md'), md);
@@ -183,4 +218,5 @@ if (problems.length) {
   console.error(`Content verification FAILED (${problems.length}):\n- ${problems.slice(0, 40).join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Content verification passed: ${compared} items match the dataset; ${shipped.size} media files all used and present.`);
+if (unusedMedia.length) console.warn(`Warning: ${unusedMedia.length} media files are not used by anything published (listed in reports/content-source.md).`);
+console.log(`Content verification passed: ${compared} pages match the dataset; ${cmsPosts.length} news items and ${cmsPeople.length} people in the admin files; ${shipped.size} media files, all used ones present.`);

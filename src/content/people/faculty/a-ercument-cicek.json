@@ -1,0 +1,17 @@
+{
+  "name": "A. Ercüment Çiçek",
+  "title": {
+    "en": "Assoc. Prof. Dr.",
+    "tr": "Doç. Dr."
+  },
+  "photo": "/wp-content/uploads/2024/09/ercumentcicek.jpeg",
+  "email": "cicek@cs.bilkent.edu.tr",
+  "office": "EA 514",
+  "phone": "(312) 290 6941",
+  "homepage": "http://cs.bilkent.edu.tr/~cicek",
+  "interests": {
+    "en": "Computational biology, bioinformatics, machine learning, gene discovery algorithms",
+    "tr": "Hesaplamalı biyoloji, biyoenformatik, makine öğrenmesi, gen keşif algoritmaları"
+  },
+  "order": 50
+}

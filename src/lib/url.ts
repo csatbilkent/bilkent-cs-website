@@ -4,7 +4,8 @@
  * `href()` adds the deployment base path (e.g. "/bilkent-cs-website/") so the
  * same content works on GitHub Pages project sites and on a custom domain.
  */
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Outside Astro (scripts run with tsx) there is no import.meta.env; use the root.
+const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 
 export function isExternal(url: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//');

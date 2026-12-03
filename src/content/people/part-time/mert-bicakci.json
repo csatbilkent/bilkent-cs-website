@@ -1,0 +1,15 @@
+{
+  "name": "Mert Bıçakçı",
+  "title": {
+    "en": "Engr.",
+    "tr": "Engr."
+  },
+  "photo": "/wp-content/uploads/2024/09/mert_bicakci.jpg",
+  "email": "mert.bicakci@cs.bilkent.edu.tr",
+  "homepage": "https://www.linkedin.com/in/mert-bicakci-790538/",
+  "interests": {
+    "en": "Eliciting software requirements, designing software, implementing and verifying software of mission planning ground support systems for UAVs, Cargo Planes and Helicopters",
+    "tr": "Eliciting software requirements, designing software, implementing and verifying software of mission planning ground support systems for UAVs, Cargo Planes and Helicopters"
+  },
+  "order": 30
+}

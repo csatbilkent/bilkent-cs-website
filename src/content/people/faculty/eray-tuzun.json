@@ -1,0 +1,17 @@
+{
+  "name": "Eray Tüzün",
+  "title": {
+    "en": "Assoc. Prof. Dr.",
+    "tr": "Doç. Dr."
+  },
+  "photo": "/wp-content/uploads/2023/04/eraytuzun.jpg",
+  "email": "eraytuzun@cs.bilkent.edu.tr",
+  "office": "EA 501",
+  "phone": "(312) 290 3426",
+  "homepage": "http://www.cs.bilkent.edu.tr/~eraytuzun/",
+  "interests": {
+    "en": "Software Engineering, Software Analytics, Software Product Line Engineering, Software Process Improvement and Gamification",
+    "tr": "Yazılım mühendisliği, yazılım analitiği, yazılım ürün hattı mühendisliği, yazılım süreci iyileştirmesi ve oyunlaştırma"
+  },
+  "order": 190
+}

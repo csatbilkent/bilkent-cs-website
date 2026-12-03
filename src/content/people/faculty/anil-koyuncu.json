@@ -1,0 +1,17 @@
+{
+  "name": "Anıl Koyuncu",
+  "title": {
+    "en": "Asst. Prof. Dr.",
+    "tr": "Dr. Öğr. Üyesi"
+  },
+  "photo": "/wp-content/uploads/2024/10/anil_koyuncu-1.jpeg",
+  "email": "anil.koyuncu@cs.bilkent.edu.tr",
+  "office": "EA 423",
+  "phone": "(312) 290 3443",
+  "homepage": "http://www.cs.bilkent.edu.tr/~anil.koyuncu/",
+  "interests": {
+    "en": "Software engineering, automated program repair, automated fault localization, fix pattern mining, machine learning and natural language processing for software engineering, empirical software engineering",
+    "tr": "Yazılım mühendisliği, otomatik program onarımı, otomatik hata lokalizasyonu, sabit örüntü madenciliği, makine öğrenimi ve doğal dil işleme için yazılım mühendisliği, deneysel yazılım mühendisliği"
+  },
+  "order": 110
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Prof. Cevdet Aykanat TÜBİTAK 1001 Desteği Aldı",
+  "date": "2021-09-08T02:36:00",
+  "categories": [
+    "news"
+  ],
+  "translationOf": "prof-cevdet-aykanat-received-tubitak-1001-support",
+  "body": "<figure class=\"wp-block-image aligncenter size-full\"><img src=\"/wp-content/uploads/2023/04/aykanat.jpg\" alt=\"\" class=\"wp-image-834\"/></figure>\n\n<p>Bölümümüz öğretim üyesi Prof. Cevdet Aykanat’ın Paralel Programların Ölçeklendirilmesi İçin Sakla-ve-Yönlendir İletişim Modeli konulu projesi TÜBİTAK 1001 desteği aldı (Eylül 2021).</p>\n\n<p>Yüksek başarımlı hesaplama; makine öğrenmesi, veri bilimi, büyük veri analitiği ve bilimsel hesaplama gibi güncel ve yüksek etkiye sahip uygulamaların başarıya ulaşmasında önemli bir bileşen haline gelmiştir. Bu tür uygulamaların içerdiği iş yükleri genellikle işlemciler arasında düzensiz ve seyrek iletişim deseni ortaya çıkarmaktadır. Bu nedenle bu tür uygulamaların çok büyük dağıtık-bellekli paralel sistemlerde (exascale, petascale systems) verimli bir şekilde ölçeklendirilmesinde iletişim maliyetleri darboğaz oluşturmaktadır. Bu iletişim maliyetleri en fazla / toplam gecikim ve hacim maliyetleri olarak tanımlanmaktadır. Ölçeklendirme için gereken iletişim maliyetlerinin azaltılması birden çok iletişim maliyetinin eniyilenmesini mümkün kılan model ve yöntemlerin geliştirilmesini ve uygulanmasını gerektirmektedir. Bu projede bu model ve yöntemler araştırılacaktır.</p>",
+  "wpId": 1555
+}

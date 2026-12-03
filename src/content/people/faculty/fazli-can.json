@@ -1,0 +1,17 @@
+{
+  "name": "Fazlı Can",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2024/10/fazli_can.jpeg",
+  "email": "canf@cs.bilkent.edu.tr",
+  "office": "EA 511",
+  "phone": "(312) 290 2613",
+  "homepage": "http://www.cs.bilkent.edu.tr/~canf/",
+  "interests": {
+    "en": "Information retrieval, data mining",
+    "tr": "Bilgi arama, veri madenciliği"
+  },
+  "order": 40
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Uğur Doğrusöz",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2024/09/ud.jpg",
+  "email": "ugur@cs.bilkent.edu.tr",
+  "office": "EA 522",
+  "phone": "(312) 290 1612",
+  "homepage": "http://www.cs.bilkent.edu.tr/~ugur/",
+  "interests": {
+    "en": "Big data analytics and visualization, bioinformatics, graph algorithms, and machine learning",
+    "tr": "Büyük veri analitiği ve görüntüleme, biyoenformatik, çizge algoritmaları, ve makine öğrenmesi"
+  },
+  "order": 70
+}

@@ -60,8 +60,8 @@ In the repository: **Settings → Pages → Build and deployment → Source: Git
 
 ## Step 5. Publish
 
-**Actions → Verify and deploy → Run workflow** (branch `main`).
-- **Let search engines index the site:** leave it unticked for previews, so every page carries `noindex` and cannot compete with the current site in search results. Tick it only for the production launch.
+Every push to `main` that passes the checks is published automatically, including every save in the admin panel (`/admin/`). To publish by hand: **Actions → Verify and deploy → Run workflow** (branch `main`).
+- **Let search engines index the site:** leave it off for previews, so every page carries `noindex` and cannot compete with the current site in search results. At the production launch, set the repository variable `ALLOW_INDEXING` to `true` (Settings → Secrets and variables → Actions → Variables), so automatic publishes keep it. The "Let search engines index the site" box on a manual run does the same for that one run only.
 
 The run verifies again, builds for the Pages address and publishes. The address appears on the run's summary page and under Settings → Pages:
 
@@ -73,7 +73,7 @@ The run verifies again, builds for the Pages address and publishes. The address 
 
 ## Optional
 
-- **Publish on every push to `main`:** in `.github/workflows/deploy.yml`, change the deploy job's condition `if: github.event_name == 'workflow_dispatch'` to `if: github.event_name != 'pull_request'`.
+- **Publish only by hand:** in `.github/workflows/deploy.yml`, change the deploy job's condition `if: github.event_name != 'pull_request'` to `if: github.event_name == 'workflow_dispatch'`. Admin-panel saves then wait for the next manual run.
 - **Custom domain** (for example `cs.bilkent.edu.tr`): add a file `public/CNAME` containing only the domain, and set the domain under Settings → Pages → Custom domain. Then ask the DNS administrators for a `CNAME` record to `<owner>.github.io`, and tick **Enforce HTTPS**. Old feed and `?p=` URLs need a web server (see `REDIRECTS.md`).
 - **Restrict who can publish:** Settings → Environments → `github-pages` → Deployment branches: `main` only (GitHub's default).
 

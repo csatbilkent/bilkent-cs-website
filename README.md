@@ -28,13 +28,13 @@ npm run dev        # http://localhost:4321 (the first run also makes the image v
 | `npm run dev` | Development server with hot reload |
 | `npm run build` | Image variants (`media:process`), type check (`astro check`), then every route into `dist/` |
 | `npm run preview` | Serve the built `dist/` |
-| `npm run verify:content` | Generated content against `migration/source/public_content.json`, field by field (no build needed); every media file used and present; dataset self-test. Fails on stale or hand-edited content |
+| `npm run verify:content` | Generated pages against `migration/source/public_content.json`, field by field (no build needed); admin files (news, people) valid; every used media file present (unused ones are warnings); dataset self-test. Fails on stale or hand-edited pages |
 | `npm run verify` | Check `dist/` against the dataset: routes, live URLs, language pairs, links, word-level content parity, people directories, archives, feeds, text alternatives. Writes `reports/` and exits with an error on any failure |
 | `npm run qa:browser` | Load every route in Chromium at 390 px and 1366 px: script errors, failed requests, sideways scrolling, axe-core accessibility at both widths, 15 interaction tests (including images on English and Turkish pages), screenshots. Writes `reports/`. Needs `npx playwright install chromium` once |
 | `npm run check:engines` | The Node.js requirement matches every locked package |
 | `npm run links:external` | Request every external link once (politely) and report dead ones by priority → `reports/external-links.md` |
 | `npm run dataset:prepare -- export.xml` | Make the filtered dataset from a WordPress export (published items only, hidden comments removed) |
-| `npm run import:content` | Regenerate `src/content/generated/*.json` and `docs/CONTENT-INVENTORY.md` from `migration/source/public_content.json` |
+| `npm run import:content` | Regenerate `src/content/generated/pages.json` and `docs/CONTENT-INVENTORY.md` from `migration/source/public_content.json` (pages only; news and people are edited in the admin panel) |
 | `npm run fetch:media` | List media referenced by the content that are missing from `public/`. Add `-- --download` to copy them read-only from the live site |
 | `npm run test:dataset` | Self-test of the dataset preparation (WordPress export round trip, filtering) |
 | `npm run media:process` | Make responsive WebP variants and face-centred portrait crops (run by `build` and `dev`) |
@@ -61,18 +61,19 @@ See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for step-by-step GitHub Pages i
 
 1. Push the project to a GitHub repository.
 2. Set **Settings → Pages → Source** to **GitHub Actions**.
-3. Run **Actions → Verify and deploy → Run workflow**.
+3. Push to `main` (or run **Actions → Verify and deploy → Run workflow**).
 
-The workflow (`.github/workflows/deploy.yml`, "Verify and deploy") runs every check on each push and pull request. Started by hand, it verifies, builds for the Pages address and publishes. It sets the base path automatically for project sites, `<owner>.github.io` sites and custom domains. Pages carry `noindex` until you run it with **Let search engines index the site** ticked at launch.
+The workflow (`.github/workflows/deploy.yml`, "Verify and deploy") runs every check on each push and pull request. On a push to `main` (including every save in the admin panel) and when started by hand, it also builds for the Pages address and publishes. It sets the base path automatically for project sites, `<owner>.github.io` sites and custom domains. Pages carry `noindex` until the repository variable `ALLOW_INDEXING` is set to `true` at launch.
 
 ## Project layout
 
 ```
-.github/workflows/deploy.yml   build → verify → GitHub Pages (manual trigger)
+.github/workflows/deploy.yml   build → verify → GitHub Pages (on every push to main)
 migration/
   source/                      filtered content dataset (published items only, hidden comments removed; see its README)
   reference/                   Turkish theme labels and recorded live-site URLs, used by verify
-public/wp-content/uploads/     media files at their original WordPress paths
+public/admin/                  admin panel (Sveltia CMS) and its settings, config.yml
+public/wp-content/uploads/     media files at their original WordPress paths (admin uploads in cms/)
 scripts/
   import-wordpress.ts          dataset → src/content/generated/*.json + docs/CONTENT-INVENTORY.md
   prepare-dataset.ts           WordPress export (WXR) → filtered dataset; test-dataset.ts tests it
@@ -88,7 +89,8 @@ src/
   config/                      navigation.ts (menus), site.ts (contact, homepage cards),
                                categories.ts (archives), content-rules.ts (documented content decisions)
   i18n/ui.ts                   interface strings in English and Turkish
-  content/generated/           imported pages and posts (generated; do not edit by hand)
+  content/generated/           imported pages (generated; do not edit by hand)
+  content/posts/, people/      news, announcements and people (edited in the admin panel)
   content.config.ts            content collection schema
   lib/
     routes.ts                  route registry: pages, posts, archive pages, redirects, language pairs
@@ -117,7 +119,7 @@ docs/                          see below
 | [OPEN-ISSUES.md](docs/OPEN-ISSUES.md) | Approvals needed, and unresolved content, asset, link and translation issues |
 | [ASSET-INVENTORY.md](docs/ASSET-INVENTORY.md) | Every media file: type, size, pixels, what it shows, alt text, where it is used (also as CSV) |
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Publishing with GitHub Pages, custom domains, launch settings, troubleshooting |
-| [CONTENT-UPDATES.md](docs/CONTENT-UPDATES.md) | Step-by-step update procedure when staff change WordPress content |
+| [CONTENT-UPDATES.md](docs/CONTENT-UPDATES.md) | The admin panel (news, announcements, people), and the update procedure when staff change other pages in WordPress |
 | [REDIRECTS.md](docs/REDIRECTS.md) | The 55 redirect pages, old URLs a static host cannot redirect, dead links |
 | [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Principles, tokens, components, the image pipeline |
 | [MIGRATION.md](docs/MIGRATION.md) | Architecture, what the transformer changes, decisions, verification |
@@ -131,12 +133,13 @@ The import never rewrites wording. At build time `src/lib/html/transform.ts` cha
 - **Links** resolve against the route registry. Old forms (Turkish pages without `/tr`, renamed slugs, category URLs) point straight to the current page. A link whose target exists nowhere keeps its text without the link, and is listed in the link report.
 - **E-mail addresses** keep the live site's anti-harvesting markup. CSS displays them, and a small script turns them into `mailto:` links.
 - **Images** keep their original paths and are served as responsive WebP variants.
-- **People pages** (faculty, instructors, staff, students, administration, retired faculty) are parsed into directory cards by `src/lib/html/people.ts`, keeping every line of each entry in source order.
+- **People pages** (faculty, instructors, staff, students, administration, retired faculty) were parsed into one file per person by `src/lib/html/people.ts` and `scripts/migrate-to-cms.ts`; they are now edited in the admin panel (see Editing).
 - **Embeds** (YouTube, LinkedIn) load only when the reader asks, and the original link is always shown.
 - **Commented-out HTML**, which is invisible on the live site, is removed when the dataset is prepared. It is neither published nor stored in the repository.
 
 ## Editing
 
+- **News, announcements and people:** in the admin panel at `/admin/` (Sveltia CMS). Each save is a commit to `main`; the site is checked and published a few minutes later. The files are `src/content/posts/<lang>/<slug>.json` and `src/content/people/<group>/<slug>.json` (format in `src/lib/cms.ts`). How to use it and how to give someone access: [CONTENT-UPDATES.md](docs/CONTENT-UPDATES.md).
 - **Menus:** `src/config/navigation.ts`. Each link has an English and a Turkish label. Internal links are written as the original WordPress paths (`/administrative/`, `/tr/idari/`), never with the deployment base path.
 - **Contact details, social links, homepage cards:** `src/config/site.ts`.
 - **Interface wording:** `src/i18n/ui.ts`. Strings marked `NEW` did not exist on the old site and need departmental review.

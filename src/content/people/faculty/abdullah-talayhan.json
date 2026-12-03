@@ -1,0 +1,17 @@
+{
+  "name": "Abdullah Talayhan",
+  "title": {
+    "en": "Asst. Prof. Dr.",
+    "tr": "Dr. Öğr. Üyesi"
+  },
+  "photo": "/wp-content/uploads/2025/09/abdullah_talayhan.jpeg",
+  "email": "talayhan@bilkent.edu.tr",
+  "office": "EA 503",
+  "phone": "(312) 290 2917",
+  "homepage": "https://abdullahtalayhan.com/",
+  "interests": {
+    "en": "Post-quantum Cryptography, Zero-Knowledge Proofs, Cybersecurity",
+    "tr": "Kuantum sonrası kriptografi, sıfır bilgi ispatı, sibergüvenlik"
+  },
+  "order": 180
+}

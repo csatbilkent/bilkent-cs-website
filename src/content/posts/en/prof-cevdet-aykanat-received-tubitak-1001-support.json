@@ -1,0 +1,9 @@
+{
+  "title": "Prof. Cevdet Aykanat Received TÜBİTAK 1001 Support",
+  "date": "2021-09-08T00:59:00",
+  "categories": [
+    "news"
+  ],
+  "body": "<figure class=\"wp-block-image aligncenter size-full\"><img src=\"/wp-content/uploads/2023/04/aykanat.jpg\" alt=\"\" class=\"wp-image-834\"/></figure>\n\n<p>Prof. Cevdet Aykanat’s project on a communication models for scalable parallel programming received TÜBİTAK 1001 support (September 2021).</p>\n\n<p>High Performance Computing is pivotal for the success of several recent and high impact machine learning, data science and scientific computing applications. The workload encountered in such parallel applications incurs sparse and irregular communication patterns. So communication overhead manifests itself as a bottleneck in scaling such parallel applications on petascale distributed-memory systems. The communication cost involves metrics such as total communication volume and message count as well as maximum number and volume of communications handled by a processor. Communication overhead minimization is only possible by encapsulating multiple communication cost metrics simultaneously. This project will investigate the related communication models.</p>",
+  "wpId": 1437
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Mustafa Değerli",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2025/04/mdegerli.jpeg",
+  "email": "mustafa.degerli@cs.bilkent.edu.tr",
+  "office": "EA 430",
+  "phone": "(312) 290 2162",
+  "homepage": "https://mustafadegerli.bilkent.edu.tr",
+  "interests": {
+    "en": "Project and program management, business process and performance improvement, systems engineering, software engineering, management information systems, quality and risk management, strategic planning, health informatics, and technology innovation",
+    "tr": "Project and program management, business process and performance improvement, systems engineering, software engineering, management information systems, quality and risk management, strategic planning, health informatics, and technology innovation"
+  },
+  "order": 20
+}

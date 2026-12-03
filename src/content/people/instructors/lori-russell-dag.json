@@ -1,0 +1,13 @@
+{
+  "name": "Lori Russell-Dağ",
+  "photo": "/wp-content/uploads/2023/04/russell.jpg",
+  "email": "russell@bilkent.edu.tr",
+  "office": "EA 510",
+  "phone": "(312) 290 2710",
+  "homepage": "http://russell.bilkent.edu.tr/",
+  "interests": {
+    "en": "Programming languages, computer science education",
+    "tr": "Programming languages, computer science education"
+  },
+  "order": 40
+}

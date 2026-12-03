@@ -1,9 +1,11 @@
 import { defineCollection } from 'astro:content';
+import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { file } from 'astro/loaders';
 import { smartPunctuation } from './lib/typography';
+import { loadPeople, loadPosts, peopleDir, postsDir } from './lib/cms';
 
-// Shape written by scripts/import-wordpress.ts.
+// Shape written by scripts/import-wordpress.ts, and produced from the admin's files by src/lib/cms.ts.
 const entry = z.object({
   kind: z.enum(['page', 'post']),
   lang: z.enum(['en', 'tr']),
@@ -24,7 +26,59 @@ const entry = z.object({
   flags: z.array(z.string()),
 });
 
+const localized = z.object({ en: z.string().optional(), tr: z.string().optional() }).partial();
+
+const person = z.object({
+  group: z.string(),
+  slug: z.string(),
+  name: z.string().min(1),
+  title: localized.optional(),
+  role: localized.optional(),
+  photo: z.string().optional(),
+  email: z.string().optional(),
+  office: z.string().optional(),
+  phone: z.string().optional(),
+  homepage: z.string().optional(),
+  program: localized.optional(),
+  advisor: z.string().optional(),
+  interests: localized.optional(),
+  languages: z.array(z.enum(['en', 'tr'])).optional(),
+  order: z.number().optional(),
+});
+
+/**
+ * Reads the admin panel's JSON files through src/lib/cms.ts and reloads them
+ * when they change during `npm run dev`.
+ */
+function cmsLoader(name: string, dir: string, read: () => Array<{ id: string }>): Loader {
+  return {
+    name,
+    load: async ({ store, parseData, watcher, logger }) => {
+      const sync = async () => {
+        store.clear();
+        for (const item of read()) {
+          const { id, ...rest } = item as { id: string } & Record<string, unknown>;
+          store.set({ id, data: await parseData({ id, data: rest }) });
+        }
+      };
+      await sync();
+      watcher?.add(dir);
+      watcher?.on('all', (_event, changed) => {
+        if (!changed.startsWith(dir)) return;
+        sync().then(
+          () => logger.info(`reloaded after a change to ${changed}`),
+          (error: Error) => logger.error(error.message),
+        );
+      });
+    },
+  };
+}
+
 export const collections = {
   pages: defineCollection({ loader: file('src/content/generated/pages.json'), schema: entry }),
-  posts: defineCollection({ loader: file('src/content/generated/posts.json'), schema: entry }),
+  posts: defineCollection({
+    loader: cmsLoader('cms-posts', postsDir(), () => loadPosts().map((p) => ({ ...p }))),
+    schema: entry,
+  }),
+  people: defineCollection({ loader: cmsLoader('cms-people', peopleDir(), () => loadPeople()), schema: person }),
 };

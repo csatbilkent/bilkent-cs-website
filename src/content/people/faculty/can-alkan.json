@@ -1,0 +1,17 @@
+{
+  "name": "Can Alkan",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2024/09/calkan.png",
+  "email": "calkan@cs.bilkent.edu.tr",
+  "office": "EA 509",
+  "phone": "(312) 290 2912",
+  "homepage": "http://www.cs.bilkent.edu.tr/~calkan/",
+  "interests": {
+    "en": "combinatorial algorithms for bioinformatics and genomics, hardware/algorithm co-design",
+    "tr": "Biyoenformatik ve genomiks için tümleşik algoritmalar, donanım/algoritma eşdizaynı"
+  },
+  "order": 20
+}

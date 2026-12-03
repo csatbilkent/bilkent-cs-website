@@ -7,9 +7,14 @@
 import { load } from 'cheerio';
 import type { AnyNode, Element } from 'domhandler';
 import { categories, type CategoryKey } from '@/config/categories';
-import { parsePeople, type Inline, type Person, type PersonLine } from '@/lib/html/people';
+import { getCollection } from 'astro:content';
+import { linkInline, type Inline, type Person, type PersonLine } from '@/lib/html/people';
+import type { LinkIndex } from '@/lib/links';
+import { peopleOn, pick, type PersonEntry } from '@/lib/cms';
+import { groupOfPage, peopleGroups, personLabels } from '@/config/people';
 import { getSiteIndex, type Entry, type SiteIndex } from '@/lib/routes';
 import { childrenInParentOrder, linkIndexOf } from '@/lib/sections';
+import { nameKey, TITLE } from '@/lib/names';
 import type { Lang } from '@/i18n/ui';
 
 export const pagePath = {
@@ -27,18 +32,6 @@ function page(index: SiteIndex, path: string): Entry {
   const entry = index.pages.find((p) => p.path === path);
   if (!entry) throw new Error(`Page ${path} not found`);
   return entry;
-}
-
-/** Lower-case, accent-free words for comparing names across pages. */
-export function nameKey(text: string): string[] {
-  return text
-    .toLocaleLowerCase('tr')
-    .replace(/ı/g, 'i')
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean);
 }
 
 // ---------------------------------------------------------------- research areas
@@ -106,8 +99,6 @@ export interface Profile {
   areas: Array<{ title: string; path: string }>;
 }
 
-const TITLE = /^((?:Prof\.|Assoc\.|Asst\.|Assist\.|Res\.|Dr\.|Engr\.|Doç\.|Öğr\.\s*Üyesi)\s*)+/;
-
 export function inlineText(inlines: Inline[]): string {
   return inlines
     .map((i) => (i.type === 'email' ? `${i.user}@${i.domain}` : i.text))
@@ -147,11 +138,48 @@ export const denseDirectories = new Set<string>([
   pagePath.graduate.en, pagePath.graduate.tr, '/undergraduate-students/', '/tr/lisans-ogrencileri/',
 ]);
 
-/** Profiles of a people page, with research areas cross-referenced from the area pages. */
+/** Profiles of a people page, from the admin's person files, with research areas cross-referenced from the area pages. */
 export async function directory(path: string, lang: Lang): Promise<Profile[]> {
+  const group = groupOfPage(path);
+  if (!group) throw new Error(`${path} is not a people page`);
   const index = await getSiteIndex();
   const areas = await researchAreas(lang);
-  return parsePeople(page(index, path).html, linkIndexOf(index)).map((p) => toProfile(p, areas));
+  const links = linkIndexOf(index);
+  return (await peopleOf(group.key, lang)).map((p) => toProfile(personOf(p, group.key, lang, links), areas));
+}
+
+async function peopleOf(group: string, lang: Lang): Promise<PersonEntry[]> {
+  const all = (await getCollection('people')).map((c) => ({ ...c.data, id: c.id }) as PersonEntry);
+  return peopleOn(all, group, lang);
+}
+
+/** A person file as the lines of a people-page entry, in the order the pages use. */
+function personOf(p: PersonEntry, group: string, lang: Lang, links: LinkIndex): Person {
+  const cfg = peopleGroups[group]!;
+  const field = (label: string, inlines: Inline[]): PersonLine => ({ kind: 'field', label, inlines });
+  const plain = (text: string): Inline[] => [{ type: 'text', text }];
+  const lines: PersonLine[] = [];
+  const program = pick(p.program, lang);
+  if (program) lines.push({ kind: 'text', inlines: plain(program) });
+  if (p.email) {
+    const at = p.email.lastIndexOf('@');
+    lines.push(field(personLabels.email[lang], [{ type: 'email', user: p.email.slice(0, at), domain: p.email.slice(at + 1) }]));
+  }
+  if (p.office) lines.push(field(personLabels.office[lang], plain(p.office)));
+  if (p.phone) lines.push(field(personLabels.phone[lang], plain(p.phone)));
+  if (p.advisor) lines.push(field(personLabels.advisor[lang], plain(p.advisor)));
+  if (p.homepage) lines.push({ kind: 'links', inlines: [linkInline(cfg.homepageLabel[lang], p.homepage, links)] });
+  const interests = pick(p.interests, lang);
+  if (interests) lines.push(cfg.interestsLabel ? field(cfg.interestsLabel[lang], plain(interests)) : { kind: 'text', inlines: plain(interests) });
+  const title = pick(p.title, lang);
+  const fullName = title ? `${title} ${p.name}` : p.name;
+  return {
+    role: pick(p.role, lang),
+    name: plain(fullName),
+    nameText: fullName,
+    photo: p.photo ? { src: p.photo, alt: '' } : undefined,
+    lines,
+  };
 }
 
 // ---------------------------------------------------------------- facts
@@ -166,7 +194,7 @@ export interface Fact {
 export async function facts(lang: Lang): Promise<Fact[]> {
   const index = await getSiteIndex();
   const tr = lang === 'tr';
-  const count = (path: string) => parsePeople(page(index, path).html, linkIndexOf(index)).length;
+  const count = async (path: string) => (await peopleOf(groupOfPage(path)!.key, lang)).length;
   const areas = await researchAreas(lang);
   const enrollment = page(index, pagePath.enrollment[lang]);
   const $ = load(enrollment.html, null, false);
@@ -178,9 +206,9 @@ export async function facts(lang: Lang): Promise<Fact[]> {
   const enrollmentSource = { path: pagePath.enrollment[lang], label: tr ? 'Öğrenci ve mezun sayıları' : 'Enrollment data' };
 
   const out: Fact[] = [
-    { value: String(count(pagePath.faculty[lang])), label: tr ? 'öğretim üyesi' : 'faculty members', source: { path: pagePath.faculty[lang], label: tr ? 'Öğretim Üyeleri' : 'Faculty Members' } },
-    { value: String(count(pagePath.instructors[lang])), label: tr ? 'tam zamanlı öğretim görevlisi' : 'full-time instructors', source: { path: pagePath.instructors[lang], label: tr ? 'Öğretim Görevlileri' : 'Instructors' } },
-    { value: String(count(pagePath.graduate[lang])), label: tr ? 'lisansüstü öğrenci' : 'graduate students', source: { path: pagePath.graduate[lang], label: tr ? 'Lisansüstü Öğrenciler' : 'Graduate Students' } },
+    { value: String(await count(pagePath.faculty[lang])), label: tr ? 'öğretim üyesi' : 'faculty members', source: { path: pagePath.faculty[lang], label: tr ? 'Öğretim Üyeleri' : 'Faculty Members' } },
+    { value: String(await count(pagePath.instructors[lang])), label: tr ? 'tam zamanlı öğretim görevlisi' : 'full-time instructors', source: { path: pagePath.instructors[lang], label: tr ? 'Öğretim Görevlileri' : 'Instructors' } },
+    { value: String(await count(pagePath.graduate[lang])), label: tr ? 'lisansüstü öğrenci' : 'graduate students', source: { path: pagePath.graduate[lang], label: tr ? 'Lisansüstü Öğrenciler' : 'Graduate Students' } },
   ];
   if (latest[6]) out.push({ value: latest[6], label: tr ? `lisans öğrencisi, ${latest[0]} güz` : `undergraduate students, fall ${latest[0]}`, source: enrollmentSource });
   if (withDegrees) out.push({ value: withDegrees[7]!, label: tr ? `mezun, ${withDegrees[0]}` : `degrees conferred, ${withDegrees[0]}`, source: enrollmentSource });

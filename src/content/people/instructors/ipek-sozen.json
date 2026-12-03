@@ -1,0 +1,13 @@
+{
+  "name": "İpek Sözen",
+  "photo": "/wp-content/uploads/2023/04/ipeksozen.jpg",
+  "email": "isozen@cs.bilkent.edu.tr",
+  "office": "EA 410",
+  "phone": "(312) 290 5067",
+  "homepage": "http://www.cs.bilkent.edu.tr/~isozen/",
+  "interests": {
+    "en": "Programming languages, data structures, information systems",
+    "tr": "Programming languages, data structures, information systems"
+  },
+  "order": 50
+}

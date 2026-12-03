@@ -1,0 +1,17 @@
+{
+  "name": "Aynur Dayanık",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2023/04/adayanik.jpg",
+  "email": "adayanik@cs.bilkent.edu.tr",
+  "office": "EA 426",
+  "phone": "(312) 290 3441",
+  "homepage": "http://www.cs.bilkent.edu.tr/~adayanik/",
+  "interests": {
+    "en": "Machine Learning, information retrieval, text mining, bioinformatics, data mining",
+    "tr": "Machine Learning, information retrieval, text mining, bioinformatics, data mining"
+  },
+  "order": 10
+}

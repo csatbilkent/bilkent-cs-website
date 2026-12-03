@@ -1,0 +1,11 @@
+{
+  "name": "Hüseyin Açacak, M.Sc",
+  "photo": "/wp-content/uploads/2026/10/Huseyin_Acacak.jpeg",
+  "email": "huseyinacacak@bilkent.edu.tr",
+  "homepage": "https://tr.linkedin.com/in/huseyinacacak",
+  "interests": {
+    "en": "Distributed Systems, Real-Time Systems, Asynchronous I/O Architecture, Systems Programming",
+    "tr": "Distributed Systems, Real-Time Systems, Asynchronous I/O Architecture, Systems Programming"
+  },
+  "order": 10
+}

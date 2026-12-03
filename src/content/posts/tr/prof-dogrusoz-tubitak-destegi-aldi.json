@@ -1,0 +1,10 @@
+{
+  "title": "Prof. Doğrusöz TÜBİTAK Desteği Aldı",
+  "date": "2021-07-14T02:48:00",
+  "categories": [
+    "news"
+  ],
+  "translationOf": "prof-dogrusoz-received-tubitak-support",
+  "body": "<figure class=\"wp-block-image aligncenter size-full\"><img src=\"/wp-content/uploads/2023/04/ugur.jpg\" alt=\"\" class=\"wp-image-830\"/></figure>\n\n<p>Bölümümüz öğretim üyesi <a href=\"http://cs.bilkent.edu.tr/~ugur/\">Prof. Doğrusöz</a>‘ün “Çizge Bazlı Büyük Verilerin Birleşik Bir Çatı Mimarisi Kullanan Karmaşıklık Yönetimi Sayesinde Etkin Görsel Analizi” başlıklı projesi TÜBİTAK 1001 programı desteği aldı.</p>\n\n<p>Büyük verilerin çizgelerle görselleştirilmesi, ilişkisel verilerin etkili analizi için son derece değerli bir yöntemdir; çünkü analizi insanlar için kolaylaştırır, büyük kapsamlı ilişkileri, kalıpları ve eğilimleri ortaya çıkarır ve karar vericiler için daha derin içgörü sağlar. Büyük çizgelerin karmaşıklığının yönetimi, günümüzün görsel analiz yazılımı için yinelenen bir gereksinimdir. Çizge görselleştirmede, istenmeyen ayrıntıları filtreleme ve gizleme, isteğe bağlı olarak kümeleme ve daraltma gibi çok sayıda karmaşıklık yönetimi tekniği mevcuttur.</p>\n\n<p>Ancak bu çok sayıda karmaşıklık yönetimi işlemini uyumlu ve birlikte senkronize olarak birleştiren bir mimari veya veri yapısı yoktur. Bu proje, böyle bir çerçeve oluşturarak bu boşluğu doldurmayı amaçlar.</p>",
+  "wpId": 1568
+}

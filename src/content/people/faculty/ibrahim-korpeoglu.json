@@ -1,0 +1,17 @@
+{
+  "name": "İbrahim Körpeoğlu",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2023/04/korpeoglu.jpg",
+  "email": "korpe@cs.bilkent.edu.tr",
+  "office": "EA 401",
+  "phone": "(312) 290 2599",
+  "homepage": "http://www.cs.bilkent.edu.tr/~korpe/homepage/index.html",
+  "interests": {
+    "en": "Computer networks, mobile and wireless networks, computer systems",
+    "tr": "Bilgisayar ağları, mobil ve kablosuz ağlar, bilgisayar sistemleri"
+  },
+  "order": 120
+}

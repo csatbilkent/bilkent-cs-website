@@ -1,0 +1,17 @@
+{
+  "name": "Yusuf Sahillioğlu",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2026/07/yusuf.jpeg",
+  "email": "ys@cs.bilkent.edu.tr",
+  "office": "EA 431",
+  "phone": "(312) 290 3360",
+  "homepage": "http://www.cs.bilkent.edu.tr/~ys/",
+  "interests": {
+    "en": "Computer Graphics, Digital Geometry Processing, Computer Vision",
+    "tr": "Bilgisayar Grafikleri, Dijital Geometri İşleme, Bilgisayarla görü"
+  },
+  "order": 160
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Özgür Ulusoy",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "role": {
+    "en": "Department Chair",
+    "tr": "Bölüm Başkanı"
+  },
+  "photo": "/wp-content/uploads/2026/05/oulusoy.jpg",
+  "email": "oulusoy@cs.bilkent.edu.tr",
+  "office": "EA 418",
+  "phone": "(312) 290-1218",
+  "homepage": "http://www.cs.bilkent.edu.tr/~oulusoy",
+  "order": 10
+}

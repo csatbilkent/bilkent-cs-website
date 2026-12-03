@@ -3,6 +3,7 @@
  * Each rule says why it exists; all of them appear in the generated reports
  * (npm run verify), so none of them changes content silently.
  */
+import { peopleGroups } from './people';
 
 export interface LinkFix {
   to: string;
@@ -125,18 +126,7 @@ export const deadLinks: Record<string, string> = {
  */
 export const translationOverrides: Array<[en: string, tr: string]> = [
   ['/research-areas/security-and-privacy/', '/tr/arastirma-alanlari/guvenlik-ve-gizlilik/'],
-  // News pairs that WordPress does not link. Each pair has the same lead image
-  // and was published within 25 minutes; they should also be linked in Polylang.
-  ['/news/prof-dr-mohammad-mahmoody-received-a-tubitak-2232-grant/', '/tr/haberler/prof-dr-mohammad-mahmoodyye-tubitak-2232-proje-destegi/'],
-  ['/news/prof-dr-yusuf-sahillioglu-received-a-tubitak-1001-grant/', '/tr/haberler/prof-dr-yusuf-sahilliogluna-tubitak-1001-proje-destegi/'],
-  ['/news/assist-prof-dr-ozgur-s-oguz-received-a-tubitak-1001-grant/', '/tr/haberler/dr-ogr-uyesi-ozgur-s-oguze-tubitak-1001-proje-destegi/'],
-  ['/news/assoc-prof-dr-aysegul-dundar-received-a-tubitak-1001-grant/', '/tr/haberler/doc-dr-aysegul-dundara-tubitak-1001-proje-destegi/'],
-  ['/news/assist-prof-dr-sinem-sav-received-a-tubitak-1001-grant/', '/tr/haberler/dr-ogr-uyesi-sinem-sava-tubitak-1001-proje-destegi/'],
-  ['/news/assoc-prof-dr-eray-tuzun-received-a-tubitak-1001-grant/', '/tr/haberler/doc-dr-eray-tuzune-tubitak-1001-proje-destegi/'],
-  ['/news/prof-dr-ozgur-ulusoy-received-a-tubitak-1001-grant/', '/tr/haberler/prof-dr-ozgur-ulusoya-tubitak-1001-proje-destegi/'],
-  ['/news/bilkent-cs-recomb-2025/', '/tr/haberler/bilkent-cs-recomb-2025-2/'],
-  ['/news/prof-dr-ugur-dogrusoz-received-a-tubitak-1001-grant/', '/tr/haberler/prof-dr-ugur-dogrusoze-tubitak-1001-proje-destegi/'],
-  ['/news/prof-dr-fazli-can-received-a-tubitak-1001-grant/', '/tr/haberler/prof-dr-fazli-cana-tubitak-1001-proje-destegi/'],
+  // News and announcements are paired in the admin (translationOf), not here.
 ];
 
 /**
@@ -155,14 +145,8 @@ export const excludedContent: Record<string, string> = {
  */
 export const englishBodyPages = new Set(['/tr/projeler/', '/tr/yayinlar/', '/tr/gruplar/']);
 
-/** Pages whose body is a list of people, rendered as a structured directory. */
-export const peoplePages = new Set([
-  '/administrative/', '/tr/idari/',
-  '/faculty-members/', '/tr/ogretim-uyeleri/',
-  '/instructors/', '/tr/ogretim-gorevlileri/',
-  '/part-time-instructors/', '/tr/yari-zamanli/',
-  '/staff/', '/tr/personel/',
-  '/graduate-students/', '/tr/lisansustu-ogrenciler/',
-  '/undergraduate-students/', '/tr/lisans-ogrencileri/',
-  '/retired-faculty-members/', '/tr/emekli-ogretim-uyeleri/',
-]);
+/**
+ * Pages whose body is a list of people, rendered as a structured directory
+ * from the admin's person files (src/config/people.ts, src/content/people/).
+ */
+export const peoplePages = new Set(Object.values(peopleGroups).flatMap((g) => [g.pages.en, g.pages.tr]));

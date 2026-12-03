@@ -1,0 +1,15 @@
+{
+  "name": "Haluk Altunel",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2023/05/halukaltunel.jpg",
+  "email": "altunel@bilkent.edu.tr",
+  "homepage": "https://www.linkedin.com/in/halukaltunel/",
+  "interests": {
+    "en": "Software engineering, software architecture, software quality, software development life cycle, project management, product management, agile methodologies, machine learning, artificial intelligence, blockchain & smart contracts, mobile technologies, mobile health, medical imaging, image processing",
+    "tr": "Software engineering, software architecture, software quality, software development life cycle, project management, product management, agile methodologies, machine learning, artificial intelligence, blockchain & smart contracts, mobile technologies, mobile health, medical imaging, image processing"
+  },
+  "order": 20
+}

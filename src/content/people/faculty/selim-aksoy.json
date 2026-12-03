@@ -1,0 +1,17 @@
+{
+  "name": "Selim Aksoy",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2023/04/saksoy-1.jpg",
+  "email": "saksoy@cs.bilkent.edu.tr",
+  "office": "EA 422",
+  "phone": "(312) 290 3405",
+  "homepage": "http://www.cs.bilkent.edu.tr/~saksoy/",
+  "interests": {
+    "en": "Computer vision, statistical and structural pattern recognition, machine learning, data mining",
+    "tr": "Bilgisayarla görü, istatistiksel ve yapısal örüntü tanıma, makine öğrenmesi, veri madenciliği"
+  },
+  "order": 10
+}

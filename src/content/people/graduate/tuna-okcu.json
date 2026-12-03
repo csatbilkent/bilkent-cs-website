@@ -1,0 +1,11 @@
+{
+  "name": "Tuna Okçu",
+  "photo": "/wp-content/uploads/2026/10/22002940.jpg",
+  "program": {
+    "en": "M. Sc. Student",
+    "tr": "Yüksek Lisans Öğrencisi"
+  },
+  "email": "tuna.okcu@bilkent.edu.tr",
+  "advisor": "Can Alkan",
+  "order": 810
+}

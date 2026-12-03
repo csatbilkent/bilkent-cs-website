@@ -1,0 +1,200 @@
+# Admin panel (Sveltia CMS 0.268.0) for the department website.
+# Each save is a commit to the repository; GitHub Actions checks the site and publishes it.
+# The files it edits are described in src/lib/cms.ts and docs/CONTENT-UPDATES.md.
+
+backend:
+  name: github
+  repo: csatbilkent/bilkent-cs-website
+  branch: main
+
+site_url: https://csatbilkent.github.io/bilkent-cs-website/
+display_url: https://csatbilkent.github.io/bilkent-cs-website/
+
+# New photos are stored next to the migrated WordPress uploads.
+media_folder: public/wp-content/uploads/cms
+public_folder: /wp-content/uploads/cms
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 8000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+# Shared field definitions (YAML anchors).
+x-post-fields: &post_fields
+  - { name: title, label: Title, widget: string }
+  - name: date
+    label: Date
+    widget: datetime
+    format: 'YYYY-MM-DDTHH:mm:ss'
+    default: '{{now}}'
+    hint: Newest items are listed first.
+  - name: categories
+    label: Category
+    widget: select
+    multiple: true
+    min: 1
+    default: [news]
+    options:
+      - { label: News, value: news }
+      - { label: Announcements, value: announcements }
+      - { label: Uncategorized, value: uncategorized }
+  - name: image
+    label: Photo (optional)
+    widget: image
+    required: false
+    hint: Shown above the text and used as the thumbnail in lists. You can also put photos inside the text.
+  - name: excerpt
+    label: Short summary (optional)
+    widget: text
+    required: false
+    hint: Shown in lists and search results. If empty, the first sentences of the text are used.
+  - name: body
+    label: Text
+    widget: richtext
+    format: html
+    modes: [rich_text, raw]
+
+x-person-fields: &person_fields
+  - { name: name, label: Name, widget: string, hint: 'Without the title, e.g. "Selim Aksoy".' }
+  - name: title
+    label: Title
+    widget: object
+    required: false
+    collapsed: true
+    hint: e.g. Prof. Dr. / Doç. Dr.
+    fields:
+      - { name: en, label: English, widget: string, required: false }
+      - { name: tr, label: Turkish, widget: string, required: false }
+  - name: role
+    label: Role
+    widget: object
+    required: false
+    collapsed: true
+    hint: Shown above the name, e.g. Department Chair / Bölüm Başkanı.
+    fields:
+      - { name: en, label: English, widget: string, required: false }
+      - { name: tr, label: Turkish, widget: string, required: false }
+  - { name: photo, label: Photo, widget: image, required: false, hint: 'Portrait, ideally 4:5 (e.g. 800 × 1000 px). Without a photo the initials are shown.' }
+  - { name: email, label: E-mail, widget: string, required: false }
+  - { name: office, label: Office, widget: string, required: false }
+  - { name: phone, label: Phone, widget: string, required: false, hint: 'e.g. (312) 290 3405' }
+  - { name: homepage, label: Homepage, widget: string, required: false, hint: 'Full address starting with https://' }
+  - name: program
+    label: Program (students)
+    widget: object
+    required: false
+    collapsed: true
+    hint: e.g. Ph.D. Student / Doktora Öğrencisi
+    fields:
+      - { name: en, label: English, widget: string, required: false }
+      - { name: tr, label: Turkish, widget: string, required: false }
+  - { name: advisor, label: Advisor (graduate students), widget: string, required: false }
+  - name: interests
+    label: Research interests
+    widget: object
+    required: false
+    collapsed: true
+    fields:
+      - { name: en, label: English, widget: text, required: false }
+      - { name: tr, label: Turkish, widget: text, required: false }
+  - name: languages
+    label: Show on
+    widget: select
+    multiple: true
+    required: false
+    default: [en, tr]
+    options:
+      - { label: English page, value: en }
+      - { label: Turkish page, value: tr }
+    hint: Leave both selected unless the person should appear on only one language's page.
+  - { name: order, label: Position on the page, widget: number, value_type: int, default: 1000, hint: 'Lower numbers come first. Existing people are numbered 10, 20, 30…, so 15 goes between the first and the second.' }
+
+x-person-collection: &person_collection
+  format: json
+  extension: json
+  create: true
+  slug: '{{name}}'
+  identifier_field: name
+  summary: '{{name}}'
+  sortable_fields:
+    - { field: order, label: Position, default_sort: asc }
+    - name
+  fields: *person_fields
+
+collections:
+  - name: posts_en
+    label: News & Announcements (English)
+    label_singular: English item
+    folder: src/content/posts/en
+    format: json
+    extension: json
+    create: true
+    slug: '{{title}}'
+    identifier_field: title
+    sortable_fields:
+      - { field: date, label: Date, default_sort: desc }
+      - title
+    fields: *post_fields
+
+  - name: posts_tr
+    label: Haberler ve Duyurular (Türkçe)
+    label_singular: Turkish item
+    folder: src/content/posts/tr
+    format: json
+    extension: json
+    create: true
+    slug: '{{title}}'
+    identifier_field: title
+    sortable_fields:
+      - { field: date, label: Date, default_sort: desc }
+      - title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: translationOf
+        label: English version
+        widget: relation
+        required: false
+        collection: posts_en
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        hint: Pick the English item this is a translation of, so the language switch links the two.
+      - name: date
+        label: Date
+        widget: datetime
+        format: 'YYYY-MM-DDTHH:mm:ss'
+        default: '{{now}}'
+      - name: categories
+        label: Category
+        widget: select
+        multiple: true
+        min: 1
+        default: [news]
+        options:
+          - { label: Haberler (News), value: news }
+          - { label: Duyurular (Announcements), value: announcements }
+          - { label: Sınıflandırılmamış (Uncategorized), value: uncategorized }
+      - { name: image, label: Photo (optional), widget: image, required: false }
+      - { name: excerpt, label: Short summary (optional), widget: text, required: false }
+      - { name: body, label: Text, widget: richtext, format: html, modes: [rich_text, raw] }
+
+  - { name: people_faculty, label: 'People: Faculty Members', label_singular: Faculty member, folder: src/content/people/faculty, <<: *person_collection }
+  - { name: people_instructors, label: 'People: Full-time Instructors', label_singular: Instructor, folder: src/content/people/instructors, <<: *person_collection }
+  - { name: people_part_time, label: 'People: Part-time Instructors', label_singular: Instructor, folder: src/content/people/part-time, <<: *person_collection }
+  - { name: people_administrative, label: 'People: Administration', label_singular: Person, folder: src/content/people/administrative, <<: *person_collection }
+  - { name: people_staff, label: 'People: Administrative Staff', label_singular: Person, folder: src/content/people/staff, <<: *person_collection }
+  - { name: people_graduate, label: 'People: Graduate Students', label_singular: Student, folder: src/content/people/graduate, <<: *person_collection }
+  - { name: people_undergraduate, label: 'People: Undergraduate Students', label_singular: Student, folder: src/content/people/undergraduate, <<: *person_collection }
+  - { name: people_retired, label: 'People: Retired Faculty Members', label_singular: Person, folder: src/content/people/retired, <<: *person_collection }

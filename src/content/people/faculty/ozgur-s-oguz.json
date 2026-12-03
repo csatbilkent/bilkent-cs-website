@@ -1,0 +1,17 @@
+{
+  "name": "Özgür S. Öğüz",
+  "title": {
+    "en": "Asst. Prof. Dr.",
+    "tr": "Dr. Öğr. Üyesi"
+  },
+  "photo": "/wp-content/uploads/2023/04/ozgur.jpg",
+  "email": "ozgur@cs.bilkent.edu.tr",
+  "office": "EA 529",
+  "phone": "(312) 290 3398",
+  "homepage": "http://www.cs.bilkent.edu.tr/~ozgur/",
+  "interests": {
+    "en": "Artificial intelligence and machine learning with applications in robotics",
+    "tr": "Yapay zeka ve makine öğrenmesi ile robotikteki uygulamaları"
+  },
+  "order": 140
+}

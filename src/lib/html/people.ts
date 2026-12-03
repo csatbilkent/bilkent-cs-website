@@ -42,7 +42,7 @@ const LABEL = /^\s*([\p{L}][\p{L}\p{M} .\-/]{0,30}):\s*/u;
 
 const squash = (text: string) => text.replace(/\s+/g, ' ');
 
-function linkInline(text: string, original: string, index: LinkIndex): Inline {
+export function linkInline(text: string, original: string, index: LinkIndex): Inline {
   const link = resolveHref(original, index);
   switch (link.kind) {
     case 'internal':

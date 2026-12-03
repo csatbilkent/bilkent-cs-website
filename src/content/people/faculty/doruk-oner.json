@@ -1,0 +1,17 @@
+{
+  "name": "Doruk Öner",
+  "title": {
+    "en": "Asst. Prof. Dr.",
+    "tr": "Dr. Öğr. Üyesi"
+  },
+  "photo": "/wp-content/uploads/2024/09/DorukOner.jpg",
+  "email": "doruk.oner@cs.bilkent.edu.tr",
+  "office": "EA 521",
+  "phone": "(312) 290 1981",
+  "homepage": "http://www.cs.bilkent.edu.tr/~doruk.oner/",
+  "interests": {
+    "en": "Computer vision, deep learning, reinforcement learning, trustworthy AI, topology",
+    "tr": "Bilgisayarla görü, derin öğrenme, güçlendirmeli öğrenme, güvenilir yapay zeka, topoloji"
+  },
+  "order": 150
+}

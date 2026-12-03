@@ -1,0 +1,15 @@
+{
+  "name": "Alper Sarıkan",
+  "title": {
+    "en": "Dr.",
+    "tr": "Dr."
+  },
+  "photo": "/wp-content/uploads/2023/05/alpersarikan.png",
+  "email": "alper.sarikan@karel.com.tr",
+  "homepage": "https://catalog.bilkent.edu.tr/instructor/i11655.html",
+  "interests": {
+    "en": "Embedded hardware/software/system design, FPGA, cybersecurity, digital design, real-time digital simulation, telecommunications, IoT networks",
+    "tr": "Embedded hardware/software/system design, FPGA, cybersecurity, digital design, real-time digital simulation, telecommunications, IoT networks"
+  },
+  "order": 60
+}

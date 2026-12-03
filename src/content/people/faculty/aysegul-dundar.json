@@ -1,0 +1,17 @@
+{
+  "name": "Ayşegül Dündar",
+  "title": {
+    "en": "Assoc. Prof. Dr.",
+    "tr": "Doç. Dr."
+  },
+  "photo": "/wp-content/uploads/2023/04/adundar.jpg",
+  "email": "adundar@cs.bilkent.edu.tr",
+  "office": "EA 412",
+  "phone": "(312) 290 1258",
+  "homepage": "http://www.cs.bilkent.edu.tr/~adundar/",
+  "interests": {
+    "en": "Computer vision, artificial intelligence and machine learning, autonomous driving",
+    "tr": "Bilgisayarla görü, yapay zeka ve makine öğrenmesi, otonom sürüş"
+  },
+  "order": 80
+}

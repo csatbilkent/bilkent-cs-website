@@ -1,0 +1,9 @@
+{
+  "title": "Asst. Prof. Dr. Ayşegül Dündar Received TÜBİTAK 3501 support",
+  "date": "2021-06-08T22:13:00",
+  "categories": [
+    "news"
+  ],
+  "body": "<figure class=\"wp-block-image aligncenter size-full\"><img src=\"/wp-content/uploads/2023/04/adundar.jpg\" alt=\"\" class=\"wp-image-829\"/></figure>\n\n<p>Asst. Prof. Dr. Ayşegül Dündar’s project on “Semantically conditioned multi-modal image inpainting” received TÜBİTAK 3501 support.</p>\n\n<p>Image inpainting, the task of filling missing pixels in the most realistic manner, is a difficult task requiring a high level of understanding of the scene. A successful image inpainting algorithm provides an important image editing tool that can be used by daily users as well as architects and designers. Recently, deep learning methods have also dominated this task as it happened in other computer vision tasks. Even though much progress has achieved in this domain, results are far from perfect. In this project, a multimodal representation for semantically conditioned image &nbsp;inpainting algorithm will be designed to synthesize diverse results and provide controllobility to the user of the inpainted area.</p>",
+  "wpId": 1417
+}

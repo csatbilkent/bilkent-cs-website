@@ -1,0 +1,17 @@
+{
+  "name": "H. Altay Güvenir",
+  "title": {
+    "en": "Prof. Dr.",
+    "tr": "Prof. Dr."
+  },
+  "photo": "/wp-content/uploads/2026/03/guvenir.jpg",
+  "email": "guvenir@cs.bilkent.edu.tr",
+  "office": "EA 414",
+  "phone": "(312) 290 1252",
+  "homepage": "http://www.cs.bilkent.edu.tr/~guvenir/",
+  "interests": {
+    "en": "Artificial intelligence, machine learning, data mining, intelligent data analysis",
+    "tr": "Yapay zeka, makine öğrenmesi, veri madenciliği, akıllı veri analizi"
+  },
+  "order": 100
+}
