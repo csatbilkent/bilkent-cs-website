@@ -30,6 +30,7 @@ import { peopleGroups } from '../src/config/people';
 import { footerQuickLinks } from '../src/config/navigation';
 import { homeInfoCards, site } from '../src/config/site';
 import { loadPeople, loadPosts } from '../src/lib/cms';
+import { pageOverrides } from '../src/config/content-rules';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const REPORTS = process.env.VERIFY_REPORTS ?? join(ROOT, 'reports');
@@ -129,6 +130,9 @@ for (const [kind, items, file] of [
     }
     const e = matches[0]!;
     compared++;
+    // A page override (src/config/content-rules.ts) is checked against its file instead of the export.
+    const override = pageOverrides[local(item.original_url)];
+    const body = override ? readFileSync(join(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks;
     const terms = item.categories ?? [];
     const expect = <T>(field: string, got: T, want: T) => {
       if (JSON.stringify(got) !== JSON.stringify(want)) fail(where, `${field} is ${JSON.stringify(got)?.slice(0, 120)}, the source says ${JSON.stringify(want)?.slice(0, 120)}`);
@@ -147,13 +151,13 @@ for (const [kind, items, file] of [
     expect('title', e.title, decode(item.title));
     expect('excerpt', e.excerpt, item.excerpt.trim() ? decode(item.excerpt.trim()) : null);
     if (/<!--/.test(e.html)) fail(where, 'generated HTML contains an HTML comment');
-    expect('body text', words(e.html), words(withoutBlockComments(item.content_html_or_wp_blocks)));
+    expect('body text', words(e.html), words(withoutBlockComments(body)));
     const got = references(e.html);
-    const want = references(withoutBlockComments(item.content_html_or_wp_blocks));
+    const want = references(withoutBlockComments(body));
     expect('links', got.links, want.links);
     expect('images', got.images, want.images);
     expect('srcset', got.srcsets, want.srcsets);
-    expect('media', e.media, uploads(item.content_html_or_wp_blocks));
+    expect('media', e.media, uploads(body));
   }
 }
 

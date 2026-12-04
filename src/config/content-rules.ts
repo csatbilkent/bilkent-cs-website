@@ -16,11 +16,11 @@ export const linkFixes: Record<string, LinkFix> = {
     to: 'https://tr.linkedin.com/pub/huseyin-ozgur-tan-phd/11/19a/285',
     reason: 'The source omits "https://", so on the live site the link resolves to a 404 under w3.cs.bilkent.edu.tr.',
   },
-  // The table of contents of the page rewritten on 2026-11-10 still points to the
-  // sections of the old long version, which the new page does not have (on the live
-  // site too). Until the page is fixed in WordPress, they lead to the page itself.
+  // The table of contents of /tr/universite-adaylarina/ points to the sections of the
+  // old long version. The page now has "Meslek Tanıtım Sunumu" (#sunum) and
+  // "Mezunlarımızdan Mesajlar" (#alumni) again (see pageOverrides); the other nine
+  // sections are not on the page, so those links lead to the page itself.
   // Original links, to restore once the sections exist again (then delete this rule):
-  //   /tr/universite-adaylarina/#sunum       Meslek Tanıtım Sunumu
   //   /tr/universite-adaylarina/#whatis      Bilgisayar Mühendisliği Nedir?
   //   /tr/universite-adaylarina/#domains     Bilgisayar Mühendisleri Nerelerde Çalışabilir?
   //   /tr/universite-adaylarina/#whycs       Neden Bilgisayar Mühendisliği?
@@ -30,15 +30,14 @@ export const linkFixes: Record<string, LinkFix> = {
   //   /tr/universite-adaylarina/#diploma     Diploma
   //   /tr/universite-adaylarina/#aftergrad   Mezuniyetten Sonra
   //   /tr/universite-adaylarina/#research    Bilgisayar Mühendisliğinde Araştırma Alanlarından Bazıları
-  //   /tr/universite-adaylarina/#alumni      Mezunlarımızdan Mesajlar
   // Each corrected link also keeps its original href in a data-link-fixed attribute,
   // and `npm run verify` lists them under "Corrected links" in reports/link-report.md.
   ...Object.fromEntries(
-    ['sunum', 'whatis', 'domains', 'whycs', 'whybilkent', 'education', 'exchange', 'diploma', 'aftergrad', 'research', 'alumni'].map((id) => [
+    ['whatis', 'domains', 'whycs', 'whybilkent', 'education', 'exchange', 'diploma', 'aftergrad', 'research'].map((id) => [
       `/tr/universite-adaylarina/#${id}`,
       {
         to: '/tr/universite-adaylarina/',
-        reason: `Section "#${id}" does not exist on the rewritten page (it was on the old long version); links to the page itself until it is fixed in WordPress.`,
+        reason: `Section "#${id}" is not on the page (it was on the old long version); links to the page itself.`,
       },
     ]),
   ),
@@ -128,6 +127,26 @@ export const translationOverrides: Array<[en: string, tr: string]> = [
   ['/research-areas/security-and-privacy/', '/tr/arastirma-alanlari/guvenlik-ve-gizlilik/'],
   // News and announcements are paired in the admin (translationOf), not here.
 ];
+
+export interface PageOverride {
+  /** HTML file, relative to the project folder, used instead of the page body in the export. */
+  file: string;
+  reason: string;
+}
+
+/**
+ * Pages whose body on the new site is not the one in the WordPress export.
+ * `npm run import:content` uses the file instead, and `npm run verify:content`
+ * checks the generated page against the file. Remove a rule once WordPress has
+ * the same content again (then re-export).
+ */
+export const pageOverrides: Record<string, PageOverride> = {
+  '/tr/universite-adaylarina/': {
+    file: 'src/content/overrides/tr-universite-adaylarina.html',
+    reason:
+      'Decided by Elyar on 2026-12-04: the page rewritten on 2026-11-10 up to "Mezunlarımızdan Mesajlar", followed by the alumni messages (with photos) of the old long version, which was deleted from WordPress by mistake. The old text is from the WordPress export of 2026-11-01. The presentation link and picture of the old version are kept under "Meslek Tanıtım Sunumu" (the new text refers to "the link below" but had none). The headings "Meslek Tanıtım Sunumu" and "Mezunlarımızdan Mesajlar" have the ids #sunum and #alumni so the table of contents reaches them.',
+  },
+};
 
 /**
  * Published WordPress pages and posts deliberately left out of the new site,

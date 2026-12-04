@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { decodeEntities, excerptText, mediaRefs, summarise, SUMMARY_WORDS } from '../src/lib/entry-text';
 import { smartPunctuation } from '../src/lib/typography';
+import { pageOverrides } from '../src/config/content-rules';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const CHECK = process.argv.includes('--check');
@@ -133,7 +134,9 @@ function normalise(item: WpItem, kind: Kind): Entry {
   const lang = (terms.find((t) => t.domain === 'language')?.slug ?? 'en') as Lang;
   const path = toRootRelative(item.original_url);
   const blocks = [...item.content_html_or_wp_blocks.matchAll(/<!--\s*wp:([a-z0-9/-]+)/g)].map((m) => m[1]!);
-  const html = cleanHtml(item.content_html_or_wp_blocks, path);
+  // A page override (src/config/content-rules.ts) replaces the body from the export.
+  const override = kind === 'page' ? pageOverrides[path] : undefined;
+  const html = cleanHtml(override ? readFileSync(resolve(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks, path);
   const excerpt = item.excerpt.trim() ? decodeEntities(item.excerpt.trim()) : null;
   const parent = Number(item.parent_post_id);
   return {
@@ -231,6 +234,9 @@ function report(src: WpExport, pages: Entry[], posts: Entry[]): string {
 
 const src = JSON.parse(readFileSync(SOURCE, 'utf8')) as WpExport;
 const pages = src.published_pages.map((p) => normalise(p, 'page'));
+for (const path of Object.keys(pageOverrides)) {
+  if (!pages.some((p) => p.path === path)) throw new Error(`pageOverrides: no page ${path} in the export`);
+}
 // News and announcements are edited in the admin panel (src/content/posts/, see
 // src/lib/cms.ts) since 2026-11-30; the posts in the export are no longer imported.
 const posts: Entry[] = [];

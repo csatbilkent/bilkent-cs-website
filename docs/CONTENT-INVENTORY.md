@@ -11,7 +11,7 @@ News and announcements are not imported: they are edited in the admin panel (`sr
 | Pages | 34 | 34 | 68 |
 | Posts | 0 | 0 | 0 |
 | Navigation records | | | 3 |
-| Media files referenced in content | | | 172 |
+| Media files referenced in content | | | 189 |
 
 ## Page routes
 
