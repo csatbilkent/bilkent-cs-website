@@ -141,6 +141,11 @@ export interface PageOverride {
  * the same content again (then re-export).
  */
 export const pageOverrides: Record<string, PageOverride> = {
+  '/undergraduate-programs/': {
+    file: 'src/content/overrides/undergraduate-programs.html',
+    reason:
+      'Corrected text from Prof. Doğrusöz, received by Elyar on 2026-12-04: "Educational Objectives for Undergraduate Program" with the four undergraduate objectives. The page in WordPress still has the graduate program objectives. The rest of the page is unchanged.',
+  },
   '/tr/universite-adaylarina/': {
     file: 'src/content/overrides/tr-universite-adaylarina.html',
     reason:
