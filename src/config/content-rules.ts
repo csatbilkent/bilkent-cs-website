@@ -16,31 +16,6 @@ export const linkFixes: Record<string, LinkFix> = {
     to: 'https://tr.linkedin.com/pub/huseyin-ozgur-tan-phd/11/19a/285',
     reason: 'The source omits "https://", so on the live site the link resolves to a 404 under w3.cs.bilkent.edu.tr.',
   },
-  // The table of contents of /tr/universite-adaylarina/ points to the sections of the
-  // old long version. The page now has "Meslek Tanıtım Sunumu" (#sunum) and
-  // "Mezunlarımızdan Mesajlar" (#alumni) again (see pageOverrides); the other nine
-  // sections are not on the page, so those links lead to the page itself.
-  // Original links, to restore once the sections exist again (then delete this rule):
-  //   /tr/universite-adaylarina/#whatis      Bilgisayar Mühendisliği Nedir?
-  //   /tr/universite-adaylarina/#domains     Bilgisayar Mühendisleri Nerelerde Çalışabilir?
-  //   /tr/universite-adaylarina/#whycs       Neden Bilgisayar Mühendisliği?
-  //   /tr/universite-adaylarina/#whybilkent  Neden Bilkent Üniversitesi Bilgisayar Mühendisliği?
-  //   /tr/universite-adaylarina/#education   Bilkent Üniversitesinde Bilgisayar Mühendisliği Eğitimi
-  //   /tr/universite-adaylarina/#exchange    Değişim Programları
-  //   /tr/universite-adaylarina/#diploma     Diploma
-  //   /tr/universite-adaylarina/#aftergrad   Mezuniyetten Sonra
-  //   /tr/universite-adaylarina/#research    Bilgisayar Mühendisliğinde Araştırma Alanlarından Bazıları
-  // Each corrected link also keeps its original href in a data-link-fixed attribute,
-  // and `npm run verify` lists them under "Corrected links" in reports/link-report.md.
-  ...Object.fromEntries(
-    ['whatis', 'domains', 'whycs', 'whybilkent', 'education', 'exchange', 'diploma', 'aftergrad', 'research'].map((id) => [
-      `/tr/universite-adaylarina/#${id}`,
-      {
-        to: '/tr/universite-adaylarina/',
-        reason: `Section "#${id}" is not on the page (it was on the old long version); links to the page itself.`,
-      },
-    ]),
-  ),
 };
 
 /**
@@ -149,7 +124,7 @@ export const pageOverrides: Record<string, PageOverride> = {
   '/tr/universite-adaylarina/': {
     file: 'src/content/overrides/tr-universite-adaylarina.html',
     reason:
-      'Decided by Elyar on 2026-12-04: the page rewritten on 2026-11-10 up to "Mezunlarımızdan Mesajlar", followed by the alumni messages (with photos) of the old long version, which was deleted from WordPress by mistake. The old text is from the WordPress export of 2026-11-01. The presentation link and picture of the old version are kept under "Meslek Tanıtım Sunumu" (the new text refers to "the link below" but had none). The headings "Meslek Tanıtım Sunumu" and "Mezunlarımızdan Mesajlar" have the ids #sunum and #alumni so the table of contents reaches them.',
+      'Decided by Elyar on 2026-12-04: the page rewritten on 2026-11-10 up to "Mezunlarımızdan Mesajlar", followed by the alumni messages (with photos) of the old long version, which was deleted from WordPress by mistake. The old text is from the WordPress export of 2026-11-01. The presentation link and picture of the old version are kept under "Meslek Tanıtım Sunumu" (the new text refers to "the link below" but had none). The table of contents of 11 links to the old sections is removed (decided by Elyar on 2026-12-04): the presentation covers those topics. The headings keep the ids #sunum and #alumni, so old links to them still work.',
   },
 };
 
