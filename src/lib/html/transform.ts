@@ -27,6 +27,8 @@ import { languages, t, type Lang } from '@/i18n/ui';
 export interface TransformOptions {
   lang: Lang;
   index: LinkIndex;
+  /** Keep the heading levels of the source (pages whose own h1 is the page heading). */
+  keepHeadingLevels?: boolean;
 }
 
 export function transformContent(html: string, options: TransformOptions): string {
@@ -42,7 +44,7 @@ export function transformContent(html: string, options: TransformOptions): strin
   promoteHeaderRows($);
   classifyTables($);
   wrapTables($, options);
-  normalizeHeadings($);
+  normalizeHeadings($, options.keepHeadingLevels);
   markLinkLists($);
   typeset($);
   return $.html();
@@ -387,7 +389,7 @@ function wrapTables($: CheerioAPI, { lang }: TransformOptions): void {
  * Shift heading levels so content headings start at h2 below the page's h1,
  * and drop inline font sizes so the site's type scale keeps h1 the largest.
  */
-function normalizeHeadings($: CheerioAPI): void {
+function normalizeHeadings($: CheerioAPI, keepLevels = false): void {
   const headings = $('h1, h2, h3, h4, h5, h6').toArray() as Element[];
   for (const h of headings) {
     const style = (h.attribs.style ?? '')
@@ -397,7 +399,7 @@ function normalizeHeadings($: CheerioAPI): void {
     if (style) h.attribs.style = style;
     else delete h.attribs.style;
   }
-  if (!headings.length) return;
+  if (!headings.length || keepLevels) return;
   const levels = headings.map((h) => Number(h.name.slice(1)));
   const shift = Math.min(...levels) - 2;
   if (shift === 0) return;

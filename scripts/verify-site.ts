@@ -34,6 +34,7 @@ import {
   legacyRedirects,
   linkFixes,
   peoplePages,
+  blankPages,
   translationOverrides,
   unresolvedInContent,
   deadLinks,
@@ -208,7 +209,8 @@ const archives: ArchiveExpectation[] = fixture.archives.map((a) => {
 });
 const archivePage = (root: string, n: number) => (n === 1 ? root : `${root}page/${n}/`);
 for (const a of archives) for (let n = 1; n <= a.pages; n++) expect({ path: archivePage(a.root, n), kind: 'archive', lang: a.lang });
-for (const e of entries) expect({ path: e.path, kind: e.kind, lang: e.lang, title: e.title });
+// Blank pages (blankPages) have their own heading as the h1, not the page title.
+for (const e of entries) expect({ path: e.path, kind: e.kind, lang: e.lang, title: e.path in blankPages ? '' : e.title });
 
 // Redirects, from live-site evidence (not from the site's configuration).
 const redirectTarget = new Map<string, string>();
@@ -344,6 +346,12 @@ for (const exp of expected.values()) {
   const scan = scans.get(exp.path);
   if (!scan) continue;
   const $ = scan.$;
+  // Blank pages (blankPages) have no header, so no language switch; they have no translation.
+  if (exp.path in blankPages) {
+    const problem = counterpart.get(exp.path) ? 'blank page with a translation (it has no language switch)' : undefined;
+    langResults.push({ path: exp.path, expected: null, switcher: undefined, ok: !problem, problem });
+    continue;
+  }
   const switcher = $('header .utility a.langswitch').attr('href');
   const exact = !$('header .utility a.langswitch').attr('title');
   const hreflang = $('link[rel="alternate"][hreflang]').map((_, el) => `${$(el).attr('hreflang')}=${$(el).attr('href')}`).get();
@@ -487,7 +495,7 @@ for (const e of entries) {
     .map((el) => ({ text: linkText($s(el).text()), href: $s(el).attr('href')!, image: $s(el).find('img').length > 0 }))
     .filter((l) => (l.text || l.image) && expectedTarget(l.href).kind !== 'skip');
   const { $ } = scan;
-  const content = $('main .prose, main .people').first();
+  const content = $('main .prose, main .people, main.blank-page').first();
   const rendered = content
     .find('a[href], span.link-unresolved')
     .toArray()
@@ -535,7 +543,7 @@ for (const e of entries) {
   if (!scan) continue;
   // People pages are built from the person files; they are checked below.
   if (peoplePages.has(e.path)) continue;
-  const src = tokens(`${plainPunct(e.title)} ${sourceText(e.html)}`);
+  const src = tokens(`${e.path in blankPages ? '' : plainPunct(e.title)} ${sourceText(e.html)}`);
   const missing = orderedMissing(src, tokens(renderedText(scan.$)));
   const context = missing.slice(0, 5).map(({ at }) => `…${src.slice(Math.max(0, at - 4), at + 4).join(' ')}… (“${src[at]}”)`);
   parity.push({ path: e.path, sourceWords: src.length, missing: missing.length, context, ok: missing.length === 0 });

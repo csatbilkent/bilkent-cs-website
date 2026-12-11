@@ -139,6 +139,16 @@ export const excludedContent: Record<string, string> = {
 };
 
 /**
+ * Pages shown on their own, without the site's header, menu and footer, and
+ * with the page's own CSS from WordPress (where they use the "Blank" template).
+ * Their own heading is the page heading.
+ */
+export const blankPages: Record<string, string> = {
+  '/instructor-positions/':
+    'Decided by Elyar on 2026-12-11: looks like on the live site (WordPress "Blank" template), the same as the Faculty Positions page on STARS (https://stars.bilkent.edu.tr/staffapp/CS_FACULTY), which the homepage links next to it.',
+};
+
+/**
  * Turkish pages whose body is written in English (same as on the live site).
  * Their content is marked lang="en" so screen readers pronounce it correctly.
  */

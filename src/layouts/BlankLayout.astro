@@ -1,0 +1,55 @@
+---
+/**
+ * A page on its own, without the site's header, menu and footer, styled only
+ * by the page's own CSS (pages in `blankPages`, src/config/content-rules.ts).
+ * This is how WordPress shows pages that use its "Blank" template.
+ */
+import { site } from '@/config/site';
+import { allowIndexing } from '@/lib/env';
+import { hasMedia } from '@/lib/images';
+import { href } from '@/lib/url';
+import { languages, t, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** CSS from the page itself. */
+  css: string;
+}
+
+const { lang, title, description, css } = Astro.props;
+const fullTitle = `${title} | ${t(lang, 'site.title')}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// The CSS is placed in a <style> element; it must not be able to close it.
+const safeCss = css.replace(/<\//g, '<\\/');
+---
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical.href} />
+    {hasMedia(site.emblem) && <link rel="icon" href={href(site.emblem)} type="image/png" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:url" content={canonical.href} />
+    {description && <meta property="og:description" content={description} />}
+    <style is:inline>
+      body { margin: 0; }
+    </style>
+    <style is:inline set:html={safeCss}></style>
+  </head>
+  <body>
+    <main id="main" class="blank-page">
+      <slot />
+    </main>
+    <script>
+      import { enhanceContent } from '@/scripts/enhance';
+      enhanceContent();
+    </script>
+  </body>
+</html>
