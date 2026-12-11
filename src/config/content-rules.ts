@@ -116,6 +116,11 @@ export interface PageOverride {
  * the same content again (then re-export).
  */
 export const pageOverrides: Record<string, PageOverride> = {
+  '/instructor-positions/': {
+    file: 'src/content/overrides/instructor-positions.html',
+    reason:
+      'Changed by Elyar on 2026-12-11, as on the live site: the first requirement is "A Ph.D. in Computer Science or a related field" (the export of 2026-11-30 has "An M.S. degree (Ph.D. preferred) in Computer Science or a related field"). The rest of the page is the export.',
+  },
   '/undergraduate-programs/': {
     file: 'src/content/overrides/undergraduate-programs.html',
     reason:
