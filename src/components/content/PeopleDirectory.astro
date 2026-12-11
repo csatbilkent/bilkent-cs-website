@@ -58,7 +58,6 @@ const programFilter = programs.length > 1 && programs.length <= 6;
 const filterKey = (p: Profile) => (usedAreas.length ? p.areas.map((a) => a.path).join('|') : programFilter ? p.program ?? '' : '');
 const searchable = people.length > 12 || usedAreas.length > 0 || programFilter;
 // Initials stand in only for people the source shows without a photograph.
-const monograms = people.some((p) => !p.photo) && people.some((p) => p.photo);
 const count = (program: string) => people.filter((p) => p.program === program).length;
 const sizes = dense ? '72px' : '(min-width: 64em) 280px, (min-width: 40em) 45vw, 88px';
 // Role and title lines above the name; every card reserves the same room so names line up across a row.
@@ -146,10 +145,4 @@ const kickerLines = Math.max(0, ...people.map((p) => (p.role ? 1 : 0) + (p.title
     ))}
   </ul>
   <p class="directory-empty" hidden data-directory-empty>{t(lang, 'people.none')}</p>
-  {(usedAreas.length > 0 || monograms) && (
-    <div class="directory-note">
-      {usedAreas.length > 0 && <p>{t(lang, 'people.areasNote')}</p>}
-      {monograms && <p>{t(lang, 'people.photosNote')}</p>}
-    </div>
-  )}
 </div>
