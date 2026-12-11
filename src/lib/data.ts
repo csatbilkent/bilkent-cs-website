@@ -182,40 +182,6 @@ function personOf(p: PersonEntry, group: string, lang: Lang, links: LinkIndex): 
   };
 }
 
-// ---------------------------------------------------------------- facts
-
-export interface Fact {
-  value: string;
-  label: string;
-  source: { path: string; label: string };
-}
-
-/** Counts and figures read from department pages, each with its source page. */
-export async function facts(lang: Lang): Promise<Fact[]> {
-  const index = await getSiteIndex();
-  const tr = lang === 'tr';
-  const count = async (path: string) => (await peopleOf(groupOfPage(path)!.key, lang)).length;
-  const areas = await researchAreas(lang);
-  const enrollment = page(index, pagePath.enrollment[lang]);
-  const $ = load(enrollment.html, null, false);
-  const rows = $('tbody tr')
-    .toArray()
-    .map((tr) => $(tr).find('td').map((_, td) => $(td).text().trim()).get());
-  const latest = rows[0] ?? [];
-  const withDegrees = rows.find((r) => r[7]);
-  const enrollmentSource = { path: pagePath.enrollment[lang], label: tr ? 'Öğrenci ve mezun sayıları' : 'Enrollment data' };
-
-  const out: Fact[] = [
-    { value: String(await count(pagePath.faculty[lang])), label: tr ? 'öğretim üyesi' : 'faculty members', source: { path: pagePath.faculty[lang], label: tr ? 'Öğretim Üyeleri' : 'Faculty Members' } },
-    { value: String(await count(pagePath.instructors[lang])), label: tr ? 'tam zamanlı öğretim görevlisi' : 'full-time instructors', source: { path: pagePath.instructors[lang], label: tr ? 'Öğretim Görevlileri' : 'Instructors' } },
-    { value: String(await count(pagePath.graduate[lang])), label: tr ? 'lisansüstü öğrenci' : 'graduate students', source: { path: pagePath.graduate[lang], label: tr ? 'Lisansüstü Öğrenciler' : 'Graduate Students' } },
-  ];
-  if (latest[6]) out.push({ value: latest[6], label: tr ? `lisans öğrencisi, ${latest[0]} güz` : `undergraduate students, fall ${latest[0]}`, source: enrollmentSource });
-  if (withDegrees) out.push({ value: withDegrees[7]!, label: tr ? `mezun, ${withDegrees[0]}` : `degrees conferred, ${withDegrees[0]}`, source: enrollmentSource });
-  out.push({ value: String(areas.length), label: tr ? 'araştırma alanı' : 'research areas', source: { path: pagePath.research[lang], label: tr ? 'Araştırma Alanları' : 'Research Areas' } });
-  return out;
-}
-
 // ---------------------------------------------------------------- posts
 
 export async function latestIn(category: CategoryKey, lang: Lang, limit: number, exclude?: string): Promise<Entry[]> {

@@ -13,7 +13,7 @@ import { homeQuickLinks, isGroup, localize, mainNav } from '@/config/navigation'
 import { homeInfoCards } from '@/config/site';
 import { categories } from '@/config/categories';
 import { formatDate, leadImage, shortExcerpt } from '@/lib/content';
-import { archivePath, facts, latestIn, missionStatement, pagePath, researchAreas } from '@/lib/data';
+import { archivePath, latestIn, missionStatement, pagePath, researchAreas } from '@/lib/data';
 import { frameFit, hasMedia } from '@/lib/images';
 import { missingMediaHtml } from '@/lib/placeholder';
 import { href, isExternal } from '@/lib/url';
@@ -30,7 +30,6 @@ const mission = await missionStatement(lang);
 const [featured, ...moreAnnouncements] = await latestIn('announcements', lang, 6);
 const news = await latestIn('news', lang, 5);
 const areas = await researchAreas(lang);
-const figures = await facts(lang);
 const featuredImage = featured ? leadImage(featured) : null;
 const index = await getSiteIndex();
 const titleOf = (path: string) => index.pages.find((p) => p.path === path)?.title ?? '';
@@ -87,21 +86,6 @@ const education = mainNav.filter(isGroup).find((g) => g.children.some((c) => loc
           </ul>
         </nav>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--facts" aria-labelledby="facts-title">
-    <div class="container">
-      <h2 id="facts-title" class="visually-hidden">{t(lang, 'home.facts')}</h2>
-      <dl class="facts">
-        {figures.map((f) => (
-          <div class="fact">
-            <dt class="fact__label">{f.label}</dt>
-            <dd class="fact__value">{f.value}</dd>
-            <dd class="fact__source"><a href={href(f.source.path)}>{f.source.label}</a></dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 
