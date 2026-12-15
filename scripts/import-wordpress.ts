@@ -18,6 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { decodeEntities, excerptText, mediaRefs, summarise, SUMMARY_WORDS } from '../src/lib/entry-text';
+import { sortFaculty } from '../src/lib/faculty-order';
 import { smartPunctuation } from '../src/lib/typography';
 import { pageOverrides } from '../src/config/content-rules';
 
@@ -136,7 +137,7 @@ function normalise(item: WpItem, kind: Kind): Entry {
   const blocks = [...item.content_html_or_wp_blocks.matchAll(/<!--\s*wp:([a-z0-9/-]+)/g)].map((m) => m[1]!);
   // A page override (src/config/content-rules.ts) replaces the body from the export.
   const override = kind === 'page' ? pageOverrides[path] : undefined;
-  const html = cleanHtml(override ? readFileSync(resolve(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks, path);
+  const html = sortFaculty(cleanHtml(override ? readFileSync(resolve(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks, path), path);
   const excerpt = item.excerpt.trim() ? decodeEntities(item.excerpt.trim()) : null;
   const parent = Number(item.parent_post_id);
   return {

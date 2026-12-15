@@ -30,6 +30,7 @@ import { peopleGroups } from '../src/config/people';
 import { footerQuickLinks } from '../src/config/navigation';
 import { homeInfoCards, site } from '../src/config/site';
 import { loadPeople, loadPosts } from '../src/lib/cms';
+import { sortFaculty } from '../src/lib/faculty-order';
 import { pageOverrides } from '../src/config/content-rules';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -132,7 +133,8 @@ for (const [kind, items, file] of [
     compared++;
     // A page override (src/config/content-rules.ts) is checked against its file instead of the export.
     const override = pageOverrides[local(item.original_url)];
-    const body = override ? readFileSync(join(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks;
+    // Faculty lists on the research area pages are sorted by last name.
+    const body = sortFaculty(override ? readFileSync(join(ROOT, override.file), 'utf8') : item.content_html_or_wp_blocks, local(item.original_url));
     const terms = item.categories ?? [];
     const expect = <T>(field: string, got: T, want: T) => {
       if (JSON.stringify(got) !== JSON.stringify(want)) fail(where, `${field} is ${JSON.stringify(got)?.slice(0, 120)}, the source says ${JSON.stringify(want)?.slice(0, 120)}`);
