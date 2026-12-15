@@ -5,6 +5,7 @@
  * phones. Without JavaScript the panels open on hover and focus, and the
  * phone menu is a plain list (see chrome.css and scripts/site.ts).
  */
+import csLogo from '@/assets/cs-logo.svg';
 import Icon from '@/components/Icon.astro';
 import Picture from '@/components/Picture.astro';
 import { isGroup, localize, mainNav, utilityNav, type NavLink } from '@/config/navigation';
@@ -58,6 +59,7 @@ const switchNotice = switchTarget.exact
           <span class="brand__uni">{t(lang, 'site.university')}</span>{' '}
           <span class="brand__dept">{t(lang, 'site.department')}</span>
         </span>
+        <img src={csLogo.src} alt="" width="54" height="54" class="brand__cs" />
       </a>
 
       <nav class="nav" aria-label={t(lang, 'a11y.mainNav')}>

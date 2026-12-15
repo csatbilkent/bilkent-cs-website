@@ -12,6 +12,10 @@ export interface LinkFix {
 
 /** Links in the content whose target is wrong in the source itself. */
 export const linkFixes: Record<string, LinkFix> = {
+  'http://neuravision.github.io/': {
+    to: 'https://neuravisionlab.com',
+    reason: 'The NeuraVision Research Lab moved; the old address answers HTTP 404. New address given by Elyar on 2026-12-15.',
+  },
   '/tr.linkedin.com/pub/huseyin-ozgur-tan-phd/11/19a/285': {
     to: 'https://tr.linkedin.com/pub/huseyin-ozgur-tan-phd/11/19a/285',
     reason: 'The source omits "https://", so on the live site the link resolves to a 404 under w3.cs.bilkent.edu.tr.',
@@ -63,7 +67,6 @@ export const deadLinks: Record<string, string> = {
   'http://europa.eu.int/comm/research/fp6/index_en.html': 'the domain no longer exists',
   'http://europa.eu.int/comm/research/fp6/mariecurie-actions/action/fellow_en.html': 'the domain no longer exists',
   'http://homes.cs.washington.edu/~selim': 'HTTP 404 (page not found)',
-  'http://neuravision.github.io/': 'HTTP 404 (page not found)',
   'http://russell.bilkent.edu.tr/': 'the domain no longer exists',
   'http://taziye.bilkent.edu.tr/DavidDavenport/': 'HTTP 404 (page not found)',
   'http://usenmez.bilkent.edu.tr/': 'the domain no longer exists',
@@ -116,6 +119,11 @@ export interface PageOverride {
  * the same content again (then re-export).
  */
 export const pageOverrides: Record<string, PageOverride> = {
+  '/tr/iletisim/': {
+    file: 'src/content/overrides/tr-iletisim.html',
+    reason:
+      'Asked by Elyar on 2026-12-15: adds the line with the department chair, which the English page (/contact/) has and the Turkish page in WordPress does not. Update the name here and in WordPress (/contact/) when the chair changes. The rest of the page is the export.',
+  },
   '/instructor-positions/': {
     file: 'src/content/overrides/instructor-positions.html',
     reason:

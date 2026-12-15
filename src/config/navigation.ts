@@ -109,7 +109,7 @@ export const homeQuickLinks: NavLink[] = [
   // Each language goes to its own version of the page (a translation pair since 2026-11-10).
   { label: { en: 'Undergraduate Program', tr: 'Lisans Programı' }, href: { en: '/undergraduate-programs/', tr: '/tr/universite-adaylarina/' } },
   { label: { en: 'Graduate Programs', tr: 'Lisansüstü Programlar' }, href: '/graduate-programs/', targetLang: 'en' },
-  { label: { en: 'Open Faculty Positions', tr: 'Öğretim Üyesi Pozisyonları' }, href: 'https://stars.bilkent.edu.tr/staffapp/CS_FACULTY' },
+  { label: { en: 'Open Faculty Positions', tr: 'Öğretim Üyesi Pozisyonları' }, href: 'https://stars.bilkent.edu.tr/staffapp/CS_FACULTY', targetLang: 'en' },
   { label: { en: 'Open Instructor Positions', tr: 'Öğretim Görevlisi Pozisyonları' }, href: '/instructor-positions/', targetLang: 'en' },
   { label: { en: 'CS Fair', tr: 'CS Fuarı' }, href: 'http://www.cs.bilkent.edu.tr/~csfair/' },
 ];

@@ -245,6 +245,13 @@ button.chip {
   height: 46px;
 }
 
+/* The department's CS logo, slightly larger than the emblem. */
+.ds .brand__cs {
+  flex: none;
+  width: 54px;
+  height: 54px;
+}
+
 .ds .brand__text {
   display: grid;
   line-height: 1.1;
@@ -512,6 +519,11 @@ button.chip {
     height: 38px;
   }
 
+  .ds .brand__cs {
+    width: 42px;
+    height: 42px;
+  }
+
   .ds .brand__dept {
     font-size: 1.05rem;
   }
@@ -645,6 +657,21 @@ button.chip {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+
+  .ds .brand {
+    gap: var(--s-2);
+  }
+
+  .ds .brand__mark,
+  .ds .brand__cs {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ds .masthead .brand__uni {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
   }
 
   .ds .brand__dept {
