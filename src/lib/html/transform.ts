@@ -35,6 +35,7 @@ export function transformContent(html: string, options: TransformOptions): strin
   const $ = load(html, null, false);
   removeComments($.root().toArray());
   sanitize($);
+  removeEmptyBlocks($);
   convertEmails($);
   dropEmptyLinks($);
   rewriteLinks($, options);
@@ -70,6 +71,15 @@ function sanitize($: CheerioAPI): void {
         $(el).removeAttr(name);
       }
     }
+  });
+}
+
+/** Empty paragraphs and WordPress spacer blocks only add gaps; the stylesheet spaces blocks evenly. */
+function removeEmptyBlocks($: CheerioAPI): void {
+  $('.wp-block-spacer').remove();
+  $('p').each((_, el) => {
+    const $el = $(el);
+    if (!$el.find('img, iframe, video, audio, svg, input').length && !$el.text().replace(/\u00a0/g, ' ').trim()) $el.remove();
   });
 }
 
@@ -391,6 +401,22 @@ function wrapTables($: CheerioAPI, { lang }: TransformOptions): void {
  */
 function normalizeHeadings($: CheerioAPI, keepLevels = false): void {
   const headings = $('h1, h2, h3, h4, h5, h6').toArray() as Element[];
+  // WordPress authors sometimes mark sub-headings only by a smaller font size
+  // on the same tag (Mission & Objectives: h4 at 1.8rem and h4 at 1.5rem).
+  // A clearly smaller heading (more than 15 % smaller) goes one level down.
+  const sizeOf = (h: Element) => {
+    const m = (h.attribs.style ?? '').match(/font-size\s*:\s*([\d.]+)\s*rem/i);
+    return m ? Number(m[1]) : undefined;
+  };
+  const step = new Map<Element, number>();
+  for (const tag of new Set(headings.map((h) => h.name))) {
+    const same = headings.filter((h) => h.name === tag);
+    const largest = Math.max(...same.map((h) => sizeOf(h) ?? 0));
+    for (const h of same) {
+      const size = sizeOf(h);
+      if (size && largest && size * 1.15 < largest) step.set(h, 1);
+    }
+  }
   for (const h of headings) {
     const style = (h.attribs.style ?? '')
       .split(';')
@@ -400,9 +426,8 @@ function normalizeHeadings($: CheerioAPI, keepLevels = false): void {
     else delete h.attribs.style;
   }
   if (!headings.length || keepLevels) return;
-  const levels = headings.map((h) => Number(h.name.slice(1)));
+  const levels = headings.map((h) => Number(h.name.slice(1)) + (step.get(h) ?? 0));
   const shift = Math.min(...levels) - 2;
-  if (shift === 0) return;
   for (const [i, h] of headings.entries()) {
     h.name = `h${Math.min(6, Math.max(2, levels[i]! - shift))}`;
   }

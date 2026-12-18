@@ -590,7 +590,7 @@
 }
 
 .ds .prose > * + * {
-  margin-top: 1.15em;
+  margin-top: 1em;
 }
 
 .ds .prose > :first-child {
@@ -598,20 +598,20 @@
 }
 
 .ds .prose h2 {
-  margin-top: 2.4em;
+  margin-top: 1.6em;
   font-size: var(--text-2xl);
   scroll-margin-top: 8rem;
 }
 
 .ds .prose h3 {
-  margin-top: 2em;
+  margin-top: 1.4em;
   font-size: var(--text-xl);
   scroll-margin-top: 8rem;
 }
 
 .ds .prose h2 + *,
 .ds .prose h3 + * {
-  margin-top: 0.75em;
+  margin-top: 0.6em;
 }
 
 .ds .prose .anchor {
