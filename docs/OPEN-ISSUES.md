@@ -86,7 +86,8 @@ Status: 2026-11-01, built from the WordPress export of the same date.
 
 ## 8. At launch (checklist)
 
-1. Decide the hosting and domain (P7). For a custom domain, set up the server-level redirects in `docs/REDIRECTS.md` if the site is not on GitHub Pages.
-2. Push to GitHub and enable Pages (`docs/DEPLOYMENT.md`). Check that the "Verify and deploy" run on `main` passes.
-3. Run the deployment by hand, with indexing enabled only for the production launch.
-4. Afterwards, keep content current with `docs/CONTENT-UPDATES.md`, and correct the source issues in sections 2–5 in WordPress.
+1. Keep the department server (`www.cs.bilkent.edu.tr`, `cs.bilkent.edu.tr`) answering for its `~user` pages and `/pages/...` lists: the site links to them about 3,000 times (faculty homepages, course pages, seminars, CS Fair, tech reports, theses). Do not point those host names at the new site unless the server keeps serving those paths. On that server, forward `~exchange/` to the new `/exchange/` and `~staj/` to `/summer-training/` (both moved into this site on 2026-12-18).
+2. Decide the hosting and domain (P7). For a custom domain, set up the server-level redirects in `docs/REDIRECTS.md` if the site is not on GitHub Pages.
+3. Push to GitHub and enable Pages (`docs/DEPLOYMENT.md`). Check that the "Verify and deploy" run on `main` passes.
+4. Run the deployment by hand, with indexing enabled only for the production launch.
+5. Afterwards, keep content current with `docs/CONTENT-UPDATES.md`, and correct the source issues in sections 2–5 in WordPress.

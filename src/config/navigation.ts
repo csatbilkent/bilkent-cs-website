@@ -56,8 +56,8 @@ export const mainNav: NavItem[] = [
       { label: { en: 'Course Offerings', tr: 'Açılan Dersler' }, href: 'https://stars.bilkent.edu.tr/homepage/offerings.php?DEPT=CS' },
       { label: { en: 'Course Catalog', tr: 'Ders Tanımları' }, href: 'http://catalog.bilkent.edu.tr/current/dep/dc11.html' },
       { label: { en: 'Course Homepages', tr: 'Ders Sayfaları' }, href: page('/course-homepages/', '/tr/ders-anasayfalari/') },
-      { label: { en: 'Summer Training', tr: 'Yaz Stajı' }, href: 'https://cs.bilkent.edu.tr/~staj' },
-      { label: { en: 'Exchange Programs', tr: 'Öğrenci Değişim Programları' }, href: 'http://www.cs.bilkent.edu.tr/~exchange/' },
+      { label: { en: 'Summer Training', tr: 'Yaz Stajı' }, href: '/summer-training/', targetLang: 'en' },
+      { label: { en: 'Exchange Programs', tr: 'Öğrenci Değişim Programları' }, href: '/exchange/', targetLang: 'en' },
       { label: { en: 'Data Science Certificate', tr: 'Veri Bilimi Sertifikası' }, href: 'http://mf.bilkent.edu.tr/?page_id=1965' },
     ],
   },
@@ -123,10 +123,10 @@ export const footerAbout: NavLink[] = [
 ];
 
 export const footerQuickLinks: NavLink[] = [
-  { label: { en: 'Summer Training', tr: 'Yaz Stajı' }, href: 'http://cs.bilkent.edu.tr/~staj' },
+  { label: { en: 'Summer Training', tr: 'Yaz Stajı' }, href: '/summer-training/' },
   // Label spelling ("Prerequisities") is as on the live site; see docs/MIGRATION.md.
   { label: { en: 'Course Prerequisities', tr: 'Ders Önşartları' }, href: '/wp-content/uploads/2023/04/prereq.jpg' },
-  { label: { en: 'Exchange', tr: 'Değişim Programı' }, href: 'http://www.cs.bilkent.edu.tr/~exchange/' },
+  { label: { en: 'Exchange', tr: 'Değişim Programı' }, href: '/exchange/' },
   { label: { en: 'Academic Calendar', tr: 'Akademik Takvim' }, href: 'https://w3.bilkent.edu.tr/bilkent/academic-calendar/' },
   { label: { en: 'STARS', tr: 'STARS' }, href: 'http://stars.bilkent.edu.tr' },
 ];

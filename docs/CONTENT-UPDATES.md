@@ -31,6 +31,7 @@ Signing in:
 | News & Announcements (English) | `src/content/posts/en/<slug>.json` | `/news/`, `/announcements/`, the homepage, RSS |
 | Haberler ve Duyurular (Türkçe) | `src/content/posts/tr/<slug>.json` | `/tr/haberler/`, `/tr/duyurular/`, the Turkish homepage |
 | People: Faculty Members, Instructors, Administration, Students, ... | `src/content/people/<group>/<slug>.json` | the people page of that group, in both languages |
+| Pages: Exchange, Summer Training | `src/content/site-pages/<slug>.json` | `/exchange/` and `/summer-training/` (English only; moved from the department server's `~exchange` and `~staj` on 2026-12-18) |
 
 - **A news item in both languages:** create the English item first, then the Turkish one, and pick the English item in its **English version** field. The language switch then links the two. The file name (and URL) is made from the title when the item is first saved.
 - **Category:** News, Announcements or Uncategorized decides the list it appears in and its URL (`/news/<slug>/`, `/announcements/<slug>/`, ...). An item in both News and Announcements has its URL under News.

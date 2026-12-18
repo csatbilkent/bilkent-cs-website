@@ -41,7 +41,7 @@ import {
 } from '../src/config/content-rules';
 import { imageText } from '../src/config/image-text';
 import { groupOfPage } from '../src/config/people';
-import { loadPeople, loadPosts, peopleOn, pick } from '../src/lib/cms';
+import { loadPeople, loadPosts, loadSitePages, peopleOn, pick } from '../src/lib/cms';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = process.env.VERIFY_DIST ?? join(ROOT, 'dist');
@@ -71,7 +71,11 @@ interface Fixture {
   archives: Array<{ path: string; lang: Lang; category: string; wp: string; live: boolean }>;
 }
 
-const pages = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/pages.json'), 'utf8')) as Entry[];
+const pages = [
+  ...(JSON.parse(readFileSync(join(ROOT, 'src/content/generated/pages.json'), 'utf8')) as Entry[]),
+  // Pages that exist only in the admin panel (src/content/site-pages/).
+  ...(loadSitePages(ROOT) as Entry[]),
+];
 // News and announcements: the admin panel's files are their source.
 const posts = loadPosts(ROOT) as Entry[];
 const people = loadPeople(ROOT);

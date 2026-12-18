@@ -12,6 +12,10 @@ export interface LinkFix {
 
 /** Links in the content whose target is wrong in the source itself. */
 export const linkFixes: Record<string, LinkFix> = {
+  'https://www.cs.bilkent.edu.tr/~staj/': {
+    to: '/summer-training/',
+    reason: 'Summer Training moved from the department server into this site (src/content/site-pages/summer-training.json), as decided by Elyar on 2026-12-18.',
+  },
   'http://neuravision.github.io/': {
     to: 'https://neuravisionlab.com',
     reason: 'The NeuraVision Research Lab moved; the old address answers HTTP 404. New address given by Elyar on 2026-12-15.',

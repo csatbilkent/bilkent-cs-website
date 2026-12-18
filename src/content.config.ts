@@ -3,7 +3,7 @@ import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { file } from 'astro/loaders';
 import { smartPunctuation } from './lib/typography';
-import { loadPeople, loadPosts, peopleDir, postsDir } from './lib/cms';
+import { loadPeople, loadPosts, loadSitePages, peopleDir, postsDir, sitePagesDir } from './lib/cms';
 
 // Shape written by scripts/import-wordpress.ts, and produced from the admin's files by src/lib/cms.ts.
 const entry = z.object({
@@ -78,6 +78,10 @@ export const collections = {
   pages: defineCollection({ loader: file('src/content/generated/pages.json'), schema: entry }),
   posts: defineCollection({
     loader: cmsLoader('cms-posts', postsDir(), () => loadPosts().map((p) => ({ ...p }))),
+    schema: entry,
+  }),
+  sitePages: defineCollection({
+    loader: cmsLoader('cms-site-pages', sitePagesDir(), () => loadSitePages().map((p) => ({ ...p }))),
     schema: entry,
   }),
   people: defineCollection({ loader: cmsLoader('cms-people', peopleDir(), () => loadPeople()), schema: person }),

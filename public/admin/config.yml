@@ -190,6 +190,21 @@ collections:
       - { name: excerpt, label: Short summary (optional), widget: text, required: false }
       - { name: body, label: Text, widget: richtext, format: html, modes: [rich_text, raw] }
 
+  - name: site_pages
+    label: 'Pages: Exchange, Summer Training'
+    label_singular: Page
+    folder: src/content/site-pages
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: title
+    description: English pages that are not in WordPress. The file name is the address (exchange → /exchange/).
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description for search results (optional), widget: text, required: false }
+      - { name: body, label: Text, widget: richtext, format: html, modes: [rich_text, raw] }
+
   - { name: people_faculty, label: 'People: Faculty Members', label_singular: Faculty member, folder: src/content/people/faculty, <<: *person_collection }
   - { name: people_instructors, label: 'People: Full-time Instructors', label_singular: Instructor, folder: src/content/people/instructors, <<: *person_collection }
   - { name: people_part_time, label: 'People: Part-time Instructors', label_singular: Instructor, folder: src/content/people/part-time, <<: *person_collection }

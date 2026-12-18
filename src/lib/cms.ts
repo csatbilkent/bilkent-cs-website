@@ -4,6 +4,8 @@
  *
  *   src/content/posts/<lang>/<slug>.json    a news item or announcement
  *   src/content/people/<group>/<slug>.json  a person on one people page
+ *   src/content/site-pages/<slug>.json      a page that was never in WordPress
+ *                                           (e.g. /exchange/), at /<slug>/
  *
  * This module only reads files (no Astro APIs), so the site's content
  * collections and the verification scripts read the same data in the same way.
@@ -19,6 +21,7 @@ const LANGS: Lang[] = ['en', 'tr'];
 
 export const postsDir = (root = process.cwd()) => join(root, 'src', 'content', 'posts');
 export const peopleDir = (root = process.cwd()) => join(root, 'src', 'content', 'people');
+export const sitePagesDir = (root = process.cwd()) => join(root, 'src', 'content', 'site-pages');
 
 /** A news item or announcement as stored by the admin panel. */
 export interface PostFile {
@@ -138,6 +141,54 @@ export function loadPosts(root = process.cwd()): PostEntry[] {
     }
   }
   return out.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.path.localeCompare(b.path));
+}
+
+// ---------------------------------------------------------------- site pages
+
+/** A page edited in the admin panel that has no WordPress original. English only. */
+export interface SitePageFile {
+  title: string;
+  /** Optional text for search results and link previews. */
+  description?: string;
+  /** HTML body. */
+  body: string;
+}
+
+/** Same shape as an imported WordPress page; the URL is /<file name>/. */
+export interface SitePageEntry extends Omit<PostEntry, 'kind'> {
+  kind: 'page';
+}
+
+export function loadSitePages(root = process.cwd()): SitePageEntry[] {
+  return jsonFiles(sitePagesDir(root)).map((name) => {
+    const slug = name.slice(0, -5);
+    const where = `src/content/site-pages/${name}`;
+    if (!SLUG.test(slug)) throw new Error(`${where}: file name must be lower-case letters, digits and hyphens`);
+    const file = readJson<SitePageFile>(join(sitePagesDir(root), name));
+    if (!file.title?.trim()) throw new Error(`${where}: title is empty`);
+    if (!file.body?.trim()) throw new Error(`${where}: body is empty`);
+    const html = file.body.trim();
+    const path = `/${slug}/`;
+    return {
+      id: path,
+      kind: 'page',
+      lang: 'en',
+      wpId: 0,
+      wpParentId: null,
+      slug,
+      path,
+      title: file.title.trim(),
+      publishedAt: '2026-12-18T00:00:00',
+      categories: [],
+      excerpt: file.description?.trim() || null,
+      summary: smartPunctuation(summarise(excerptText(html))),
+      translationGroup: null,
+      html,
+      media: mediaRefs(html),
+      blocks: [],
+      flags: /<iframe/i.test(html) ? ['iframe'] : [],
+    };
+  });
 }
 
 // ---------------------------------------------------------------- people

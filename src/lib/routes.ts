@@ -97,7 +97,8 @@ function pairTranslations(entries: Entry[]): Map<string, Partial<Record<Lang, st
 }
 
 async function build(): Promise<SiteIndex> {
-  const pages = (await getCollection('pages')).map((c) => c.data);
+  // WordPress pages, then pages that exist only in the admin panel (src/content/site-pages/).
+  const pages = [...(await getCollection('pages')), ...(await getCollection('sitePages'))].map((c) => c.data);
   const posts = (await getCollection('posts')).map((c) => c.data).sort(byNewest);
   const alternates = pairTranslations([...pages, ...posts]);
   const routes: Route[] = [];

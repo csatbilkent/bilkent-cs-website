@@ -29,7 +29,7 @@ import { categories } from '../src/config/categories';
 import { peopleGroups } from '../src/config/people';
 import { footerQuickLinks } from '../src/config/navigation';
 import { homeInfoCards, site } from '../src/config/site';
-import { loadPeople, loadPosts } from '../src/lib/cms';
+import { loadPeople, loadPosts, loadSitePages } from '../src/lib/cms';
 import { sortFaculty } from '../src/lib/faculty-order';
 import { pageOverrides } from '../src/config/content-rules';
 
@@ -174,11 +174,20 @@ for (const e of JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'generated'
 // ---------------------------------------------------------------- admin files
 let cmsPosts: ReturnType<typeof loadPosts> = [];
 let cmsPeople: ReturnType<typeof loadPeople> = [];
+let cmsSitePages: ReturnType<typeof loadSitePages> = [];
 try {
   cmsPosts = loadPosts(ROOT);
   cmsPeople = loadPeople(ROOT);
+  cmsSitePages = loadSitePages(ROOT);
 } catch (error) {
   fail('admin files', (error as Error).message);
+}
+// Pages that exist only in the admin panel must not take the URL of an imported page.
+const importedPaths = new Set((JSON.parse(readFileSync(join(ROOT, 'src/content/generated/pages.json'), 'utf8')) as Array<{ path: string }>).map((p) => p.path));
+for (const p of cmsSitePages) {
+  if (importedPaths.has(p.path)) fail(`site page ${p.path}`, 'a WordPress page already has this URL');
+  if (/<!--/.test(p.html)) fail(`site page ${p.path}`, 'body contains an HTML comment');
+  p.media.forEach((m) => used.add(m));
 }
 const knownCategories = new Set(Object.keys(categories));
 for (const p of cmsPosts) {
